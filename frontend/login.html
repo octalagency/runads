@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — RunAds</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#080D1A;--card:#111827;--border:rgba(255,255,255,.07);--blue:#2563EB;--blueh:#1D4ED8;--gold:#F59E0B;--white:#EEF2FF;--muted:#64748B;--muted2:#94A3B8;--green:#10B981;--red:#EF4444;--fn:'Noto Sans Bengali','Plus Jakarta Sans',sans-serif;--fe:'Plus Jakarta Sans',sans-serif}
+body{font-family:var(--fn);background:var(--navy);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(37,99,235,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.04) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.bg-glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(37,99,235,.1) 0%,transparent 68%);pointer-events:none}
+.auth-wrap{position:relative;z-index:1;width:100%;max-width:440px}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:2rem;text-decoration:none}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--fe);font-weight:900;font-size:15px;color:#fff}
+.logo-name{font-family:var(--fe);font-weight:800;font-size:20px;color:var(--white)}
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem}
+.tab-row{display:flex;background:rgba(255,255,255,.05);border-radius:10px;padding:4px;margin-bottom:1.5rem;gap:4px}
+.tab{flex:1;padding:9px;border:none;border-radius:7px;font-family:var(--fn);font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted2);transition:all .2s}
+.tab.on{background:var(--blue);color:#fff}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--muted2);margin-bottom:6px}
+.form-group input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;padding:11px 14px;font-family:var(--fn);font-size:14px;color:var(--white);outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--blue)}
+.form-group input::placeholder{color:var(--muted)}
+.submit-btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-family:var(--fn);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px}
+.submit-btn:hover{background:var(--blueh);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.msg{border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+.msg.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#FCA5A5}
+.msg.ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#6EE7B7}
+.trial-badge{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:12px 16px;margin-bottom:1.25rem;text-align:center}
+.trial-badge .t{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:3px}
+.trial-badge .s{font-size:12px;color:var(--muted2)}
+.forgot{text-align:right;margin-top:-8px;margin-bottom:14px}
+.forgot a{font-size:12px;color:var(--blue);text-decoration:none}
+.bottom-link{margin-top:1.25rem;text-align:center;font-size:13px;color:var(--muted)}
+.bottom-link a{color:var(--muted2);text-decoration:none;font-weight:500}
+.bottom-link a:hover{color:var(--white)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="auth-wrap">
+  <a href="/" class="logo-row">
+    <div class="logo-mark">RA</div>
+    <span class="logo-name">RunAds</span>
+  </a>
+  <div class="auth-card">
+    <div class="tab-row">
+      <button class="tab on" onclick="sw('login',this)">Login</button>
+      <button class="tab" onclick="sw('register',this)">নতুন Account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="f-login">
+      <div class="msg err" id="le"></div>
+      <div class="msg ok" id="ls"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="li-email" placeholder="your@email.com" autocomplete="email"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="li-pass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
+      <div class="forgot"><a href="#">Password ভুলে গেছেন?</a></div>
+      <button class="submit-btn" id="li-btn" onclick="login()">Login করুন →</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="f-register" style="display:none">
+      <div class="trial-badge"><div class="t">🎉 ৭ দিন সম্পূর্ণ বিনামূল্যে!</div><div class="s">Credit card লাগবে না · ৩টা campaign ফ্রিতে</div></div>
+      <div class="msg err" id="re"></div>
+      <div class="msg ok" id="rs"></div>
+      <div class="form-group"><label>নাম *</label><input type="text" id="rg-name" placeholder="Rahim Uddin" autocomplete="name"></div>
+      <div class="form-group"><label>Business নাম (optional)</label><input type="text" id="rg-biz" placeholder="Rahim Fashion House"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="rg-email" placeholder="your@email.com" autocomplete="email"></div>
+      <div class="form-group"><label>Phone (optional)</label><input type="tel" id="rg-phone" placeholder="01XXXXXXXXX"></div>
+      <div class="form-group"><label>Password * (কমপক্ষে ৬ অক্ষর)</label><input type="password" id="rg-pass" placeholder="শক্তিশালী password দিন" autocomplete="new-password" onkeydown="if(event.key==='Enter')register()"></div>
+      <button class="submit-btn" id="rg-btn" onclick="register()">ফ্রি Account তৈরি করুন →</button>
+    </div>
+
+    <div class="bottom-link"><a href="/admin-login.html">🔐 Admin Login</a></div>
+  </div>
+</div>
+<script>
+const API = '/api';
+function sw(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('f-login').style.display = tab==='login'?'block':'none';
+  document.getElementById('f-register').style.display = tab==='register'?'block':'none';
+}
+function showMsg(id, msg, type) {
+  const el = document.getElementById(id);
+  el.className = 'msg ' + type;
+  el.textContent = msg;
+  el.style.display = 'block';
+  if (type === 'err') setTimeout(() => el.style.display='none', 5000);
+}
+async function login() {
+  const email = document.getElementById('li-email').value.trim();
+  const password = document.getElementById('li-pass').value;
+  if (!email || !password) return showMsg('le','Email ও password দিন','err');
+  const btn = document.getElementById('li-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Login হচ্ছে...';
+  try {
+    const r = await fetch(`${API}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const d = await r.json();
+    if (!d.success) { showMsg('le', d.error||'Login failed','err'); }
+    else {
+      localStorage.setItem('ra_token', d.token);
+      localStorage.setItem('ra_user', JSON.stringify(d.user));
+      showMsg('ls','✅ Login সফল! যাচ্ছেন...','ok');
+      setTimeout(() => { window.location.href = d.user.is_admin ? '/admin.html' : '/dashboard.html'; }, 900);
+    }
+  } catch { showMsg('le','Server error, আবার চেষ্টা করুন','err'); }
+  finally { btn.disabled=false; btn.innerHTML='Login করুন →'; }
+}
+async function register() {
+  const name=document.getElementById('rg-name').value.trim();
+  const email=document.getElementById('rg-email').value.trim();
+  const password=document.getElementById('rg-pass').value;
+  const phone=document.getElementById('rg-phone').value.trim();
+  const business_name=document.getElementById('rg-biz').value.trim();
+  if (!name||!email||!password) return showMsg('re','নাম, email ও password দিন','err');
+  if (password.length<6) return showMsg('re','Password কমপক্ষে ৬ অক্ষর','err');
+  const btn=document.getElementById('rg-btn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>তৈরি হচ্ছে...';
+  try {
+    const r=await fetch(`${API}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,phone,business_name})});
+    const d=await r.json();
+    if (!d.success) { showMsg('re',d.error||'Registration failed','err'); }
+    else {
+      localStorage.setItem('ra_token',d.token);
+      localStorage.setItem('ra_user',JSON.stringify(d.user));
+      showMsg('rs','🎉 Account তৈরি! ৭ দিন ফ্রি trial শুরু!','ok');
+      setTimeout(()=>{ window.location.href='/dashboard.html'; },1200);
+    }
+  } catch { showMsg('re','Server error, আবার চেষ্টা করুন','err'); }
+  finally { btn.disabled=false; btn.innerHTML='ফ্রি Account তৈরি করুন →'; }
+}
+// Already logged in redirect
+const t=localStorage.getItem('ra_token');
+const u=JSON.parse(localStorage.getItem('ra_user')||'{}');
+if(t){ window.location.href=u.is_admin?'/admin.html':'/dashboard.html'; }
+// Check URL params
+if(new URLSearchParams(location.search).get('tab')==='register'){
+  sw('register',document.querySelectorAll('.tab')[1]);
+}
+</script>
+</body>
+</html>

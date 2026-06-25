@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RunAds Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0B0F1A;--sidebar:#0F1523;--card:#161D2E;--card2:#1C2438;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --blue:#2563EB;--blueh:#1D4ED8;--bluel:#3B82F6;
+  --green:#10B981;--red:#EF4444;--amber:#F59E0B;--purple:#8B5CF6;
+  --white:#EEF2FF;--muted:#64748B;--muted2:#94A3B8;
+  --fn:'Noto Sans Bengali','Plus Jakarta Sans',sans-serif;
+  --fe:'Plus Jakarta Sans',sans-serif;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--fn);background:var(--bg);color:var(--white);display:flex;-webkit-font-smoothing:antialiased}
+
+/* ── SIDEBAR ── */
+.sb{width:230px;min-width:230px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.sb-mark{width:32px;height:32px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--fe);font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
+.sb-title{font-family:var(--fe);font-weight:700;font-size:15px;color:var(--white)}
+.sb-sub{font-family:var(--fn);font-size:10px;color:var(--muted)}
+.sb-section{padding:14px 12px 6px;font-family:var(--fe);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 14px;margin:1px 8px;cursor:pointer;border-radius:9px;font-family:var(--fn);font-size:13.5px;color:var(--muted2);transition:all .15s;border:none;background:transparent;width:calc(100% - 16px);text-align:left}
+.nav:hover{background:rgba(255,255,255,.05);color:var(--white)}
+.nav.active{background:rgba(37,99,235,.15);color:#93C5FD;font-weight:600}
+.nav .ni{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+.nav .nb{margin-left:auto;background:var(--red);color:#fff;font-family:var(--fe);font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.nav .nb.g{background:var(--green)}
+.sb-foot{margin-top:auto;padding:14px;border-top:1px solid var(--border)}
+.admin-av{display:flex;align-items:center;gap:10px}
+.av-circle{width:34px;height:34px;border-radius:50%;background:rgba(37,99,235,.2);display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:11px;font-weight:700;color:#93C5FD;flex-shrink:0}
+.av-name{font-family:var(--fn);font-size:13px;font-weight:600;color:var(--white)}
+.av-role{font-family:var(--fn);font-size:11px;color:var(--muted)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar{height:58px;min-height:58px;background:var(--sidebar);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.tb-title{font-family:var(--fe);font-size:16px;font-weight:700;color:var(--white)}
+.tb-right{display:flex;align-items:center;gap:12px}
+.tb-badge{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:var(--green);font-family:var(--fn);font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:20px}
+.tb-notif{width:34px;height:34px;border-radius:9px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;position:relative}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--sidebar)}
+.content{flex:1;overflow-y:auto;padding:22px 24px}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.card2{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.card-title{font-family:var(--fe);font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+
+/* stat cards */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.sc-lbl{font-family:var(--fn);font-size:11.5px;color:var(--muted2);margin-bottom:6px}
+.sc-val{font-family:var(--fe);font-size:24px;font-weight:800;color:var(--white);line-height:1}
+.sc-sub{font-family:var(--fn);font-size:11px;margin-top:6px}
+.up{color:var(--green)}.dn{color:var(--red)}.nt{color:var(--muted2)}
+
+/* grid layouts */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.g31{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:var(--fe);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:0 10px 10px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl td{font-family:var(--fn);font-size:13px;color:var(--muted2);padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.tbl td:first-child{color:var(--white);font-weight:500}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--fn);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.badge-green{background:rgba(16,185,129,.12);color:var(--green)}
+.badge-red{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-amber{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-blue{background:rgba(37,99,235,.12);color:#93C5FD}
+.badge-purple{background:rgba(139,92,246,.12);color:#C4B5FD}
+
+/* buttons */
+.btn{font-family:var(--fn);font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blueh)}
+.btn-ghost{background:transparent;color:var(--muted2);border:1px solid var(--border)}.btn-ghost:hover{color:var(--white);border-color:var(--border2)}
+.btn-red{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.2)}.btn-red:hover{background:rgba(239,68,68,.2)}
+.btn-green{background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.2)}.btn-green:hover{background:rgba(16,185,129,.2)}
+.btn-sm{padding:5px 12px;font-size:12px}
+
+/* toggle */
+.tog{width:36px;height:20px;border-radius:10px;background:var(--muted);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;border:none}
+.tog.on{background:var(--blue)}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tog.on::after{left:18px}
+
+/* input */
+.inp{font-family:var(--fn);font-size:13px;color:var(--white);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;width:100%;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--blue)}
+.inp::placeholder{color:var(--muted)}
+.select{font-family:var(--fn);font-size:13px;color:var(--white);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;outline:none;cursor:pointer}
+.form-row{margin-bottom:14px}
+.form-label{font-family:var(--fn);font-size:12px;color:var(--muted2);margin-bottom:6px;display:block;font-weight:500}
+
+/* mini chart bars */
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:50px}
+.bar{flex:1;border-radius:4px 4px 0 0;background:rgba(37,99,235,.25);transition:background .2s;cursor:pointer;min-width:8px}
+.bar:hover{background:var(--blue)}
+
+/* progress */
+.prog{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:3px;transition:width .4s}
+
+/* avatar list */
+.av-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.av-row:last-child{border-bottom:none}
+.av-sm{width:30px;height:30px;border-radius:50%;background:rgba(37,99,235,.18);display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:10px;font-weight:700;color:#93C5FD;flex-shrink:0}
+
+/* activity feed */
+.act-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.act-item:last-child{border-bottom:none}
+.act-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.act-text{font-family:var(--fn);font-size:12.5px;color:var(--muted2);line-height:1.6}
+.act-text strong{color:var(--white);font-weight:600}
+.act-time{font-family:var(--fe);font-size:10.5px;color:var(--muted);margin-top:2px}
+
+/* pages hidden */
+.page{display:none}
+.page.active{display:block}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* notification panel */
+.notif-panel{display:none;position:absolute;top:58px;right:16px;width:320px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.6);z-index:200;padding:16px}
+.notif-panel.open{display:block}
+.notif-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.notif-item:last-child{border-bottom:none}
+.notif-dot2{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px}
+.notif-dot2.read{background:var(--muted)}
+.notif-txt{font-family:var(--fn);font-size:12.5px;color:var(--muted2);line-height:1.6}
+.notif-txt strong{color:var(--white)}
+.notif-t{font-family:var(--fe);font-size:10.5px;color:var(--muted)}
+
+/* modal overlay */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;width:460px;max-width:90vw}
+.modal-title{font-family:var(--fe);font-size:16px;font-weight:700;color:var(--white);margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.modal-close{cursor:pointer;color:var(--muted);font-size:18px;background:none;border:none;color:var(--muted2)}
+.modal-close:hover{color:var(--white)}
+
+/* user plan bar */
+.plan-bar{display:flex;align-items:center;gap:14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.plan-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sb">
+  <div class="sb-logo">
+    <div class="sb-mark">AG</div>
+    <div>
+      <div class="sb-title">RunAds</div>
+      <div class="sb-sub">Admin Panel v1.0</div>
+    </div>
+  </div>
+
+  <div class="sb-section">Main</div>
+  <button class="nav active" onclick="go('dashboard',this)"><span class="ni">📊</span> Dashboard</button>
+  <button class="nav" onclick="go('users',this)"><span class="ni">👥</span> Users <span class="nb">12</span></button>
+  <button class="nav" onclick="go('campaigns',this)"><span class="ni">📢</span> Campaigns</button>
+  <button class="nav" onclick="go('revenue',this)"><span class="ni">💰</span> Revenue</button>
+
+  <div class="sb-section">Management</div>
+  <button class="nav" onclick="go('subscriptions',this)"><span class="ni">💳</span> Subscriptions</button>
+  <button class="nav" onclick="go('content',this)"><span class="ni">🖼️</span> AI Content</button>
+  <button class="nav" onclick="go('fb-accounts',this)"><span class="ni">🔗</span> FB Accounts</button>
+  <button class="nav" onclick="go('support',this)"><span class="ni">🎧</span> Support <span class="nb">3</span></button>
+
+  <div class="sb-section">System</div>
+  <button class="nav" onclick="go('api-keys',this)"><span class="ni">🔑</span> API Keys</button>
+  <button class="nav" onclick="go('settings',this)"><span class="ni">⚙️</span> Settings</button>
+  <button class="nav" onclick="go('logs',this)"><span class="ni">📋</span> Logs</button>
+
+  <div class="sb-foot">
+    <div class="admin-av">
+      <div class="av-circle">OA</div>
+      <div>
+        <div class="av-name">Super Admin</div>
+        <div class="av-role">Octal Agency</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" style="position:relative">
+  <div class="topbar">
+    <div class="tb-title" id="page-title">Dashboard</div>
+    <div class="tb-right">
+      <div class="tb-badge">🟢 All systems operational</div>
+      <div class="tb-notif" onclick="toggleNotif()">
+        🔔<div class="notif-dot" id="notif-dot"></div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="openModal('add-user')">+ নতুন User</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notif-panel" id="notif-panel">
+    <div style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white);margin-bottom:12px;display:flex;justify-content:space-between">
+      Notifications <span style="font-size:11px;color:var(--blue);cursor:pointer" onclick="markRead()">সব পড়া হয়েছে</span>
+    </div>
+    <div class="notif-item"><div class="notif-dot2"></div><div><div class="notif-txt"><strong>নতুন subscription</strong> — Rahim Textile Pro plan নিয়েছে</div><div class="notif-t">2 min ago</div></div></div>
+    <div class="notif-item"><div class="notif-dot2"></div><div><div class="notif-txt"><strong>Campaign failed</strong> — Karim Store-এর campaign FB error দিচ্ছে</div><div class="notif-t">15 min ago</div></div></div>
+    <div class="notif-item"><div class="notif-dot2"></div><div><div class="notif-txt"><strong>Support ticket</strong> — payment নিয়ে নতুন complaint</div><div class="notif-t">1 hr ago</div></div></div>
+    <div class="notif-item"><div class="notif-dot2 read"></div><div><div class="notif-txt"><strong>OpenAI quota</strong> 80% use হয়ে গেছে</div><div class="notif-t">3 hr ago</div></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div id="pg-dashboard" class="page active">
+      <div class="stat-grid">
+        <div class="sc"><div class="sc-lbl">মোট Users</div><div class="sc-val">1,247</div><div class="sc-sub up">↑ 23 এই সপ্তাহে</div></div>
+        <div class="sc"><div class="sc-lbl">Active Subscriptions</div><div class="sc-val">389</div><div class="sc-sub up">↑ 12 আজ</div></div>
+        <div class="sc"><div class="sc-lbl">এই মাসের Revenue</div><div class="sc-val" style="font-size:20px">৳4,82,310</div><div class="sc-sub up">↑ 18% last month</div></div>
+        <div class="sc"><div class="sc-lbl">Running Campaigns</div><div class="sc-val">2,841</div><div class="sc-sub nt">সক্রিয় এই মুহূর্তে</div></div>
+      </div>
+
+      <div class="g31">
+        <!-- Revenue chart -->
+        <div class="card">
+          <div class="card-title">Revenue — Last 7 days <span style="font-family:var(--fn);font-size:12px;color:var(--green);font-weight:600">৳4,82,310</span></div>
+          <div class="bar-chart" id="rev-chart"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px">
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Mon</span>
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Tue</span>
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Wed</span>
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Thu</span>
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Fri</span>
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Sat</span>
+            <span style="font-family:var(--fe);font-size:10px;color:var(--muted)">Sun</span>
+          </div>
+        </div>
+
+        <!-- Plan distribution -->
+        <div class="card">
+          <div class="card-title">Plan Distribution</div>
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--fn);font-size:12px;color:var(--muted2)">Pro</span><span style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">214 (55%)</span></div>
+            <div class="prog"><div class="prog-fill" style="width:55%;background:var(--blue)"></div></div>
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--fn);font-size:12px;color:var(--muted2)">Basic</span><span style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">128 (33%)</span></div>
+            <div class="prog"><div class="prog-fill" style="width:33%;background:var(--green)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--fn);font-size:12px;color:var(--muted2)">Agency</span><span style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">47 (12%)</span></div>
+            <div class="prog"><div class="prog-fill" style="width:12%;background:var(--amber)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <!-- Recent users -->
+        <div class="card">
+          <div class="card-title">সাম্প্রতিক Users
+            <button class="btn btn-ghost btn-sm" onclick="go('users',document.querySelector('.nav:nth-child(6))'))">সব দেখুন →</button>
+          </div>
+          <div class="av-row"><div class="av-sm">রা</div><div style="flex:1"><div style="font-family:var(--fn);font-size:13px;color:var(--white);font-weight:500">Rahim Textile</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">rahim@textile.com</div></div><span class="badge badge-blue">Pro</span></div>
+          <div class="av-row"><div class="av-sm">সা</div><div style="flex:1"><div style="font-family:var(--fn);font-size:13px;color:var(--white);font-weight:500">Salma Fashion</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">salma@fashion.bd</div></div><span class="badge badge-green">Basic</span></div>
+          <div class="av-row"><div class="av-sm">কা</div><div style="flex:1"><div style="font-family:var(--fn);font-size:13px;color:var(--white);font-weight:500">Karim Electronics</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">karim@elec.com</div></div><span class="badge badge-amber">Agency</span></div>
+          <div class="av-row"><div class="av-sm">মা</div><div style="flex:1"><div style="font-family:var(--fn);font-size:13px;color:var(--white);font-weight:500">Mama's Kitchen</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">mamas@kitchen.bd</div></div><span class="badge badge-blue">Pro</span></div>
+        </div>
+
+        <!-- Activity feed -->
+        <div class="card">
+          <div class="card-title">সাম্প্রতিক Activity</div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(16,185,129,.12)">✅</div><div><div class="act-text"><strong>Rahim Textile</strong> নতুন Pro subscription নিয়েছে</div><div class="act-time">2 min ago</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(37,99,235,.12)">🚀</div><div><div class="act-text"><strong>Salma Fashion</strong>-এর campaign successfully launch হয়েছে</div><div class="act-time">8 min ago</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(239,68,68,.12)">❌</div><div><div class="act-text"><strong>Karim Electronics</strong> campaign FB API error — review needed</div><div class="act-time">22 min ago</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(245,158,11,.12)">🎨</div><div><div class="act-text">AI <strong>47টা</strong> ad image generate করেছে আজ</div><div class="act-time">1 hr ago</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(139,92,246,.12)">💳</div><div><div class="act-text"><strong>৳14,985</strong> bKash payment received</div><div class="act-time">2 hr ago</div></div></div>
+        </div>
+      </div>
+
+      <!-- System health -->
+      <div class="card">
+        <div class="card-title">System Health</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="card2" style="text-align:center"><div style="font-size:20px;margin-bottom:4px">🟢</div><div style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">FB API</div><div style="font-family:var(--fn);font-size:11px;color:var(--green)">Operational</div></div>
+          <div class="card2" style="text-align:center"><div style="font-size:20px;margin-bottom:4px">🟢</div><div style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">OpenAI</div><div style="font-family:var(--fn);font-size:11px;color:var(--green)">Operational</div></div>
+          <div class="card2" style="text-align:center"><div style="font-size:20px;margin-bottom:4px">🟡</div><div style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">bKash</div><div style="font-family:var(--fn);font-size:11px;color:var(--amber)">Slow (240ms)</div></div>
+          <div class="card2" style="text-align:center"><div style="font-size:20px;margin-bottom:4px">🟢</div><div style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--white)">Database</div><div style="font-family:var(--fn);font-size:11px;color:var(--green)">98ms avg</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ USERS ═══ -->
+    <div id="pg-users" class="page">
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <input class="inp" placeholder="🔍 নাম, email বা phone দিয়ে খুঁজুন..." style="flex:1">
+        <select class="select"><option>সব Plan</option><option>Basic</option><option>Pro</option><option>Agency</option></select>
+        <select class="select"><option>সব Status</option><option>Active</option><option>Expired</option><option>Banned</option></select>
+        <button class="btn btn-blue" onclick="openModal('add-user')">+ নতুন User</button>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>User</th><th>Plan</th><th>Campaigns</th><th>Revenue</th><th>FB Connected</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="user-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ CAMPAIGNS ═══ -->
+    <div id="pg-campaigns" class="page">
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <input class="inp" placeholder="🔍 Campaign name বা user দিয়ে খুঁজুন..." style="flex:1">
+        <select class="select"><option>সব Status</option><option>Active</option><option>Paused</option><option>Error</option><option>Completed</option></select>
+        <select class="select"><option>সব Objective</option><option>Sales</option><option>Traffic</option><option>Awareness</option></select>
+      </div>
+      <div class="stat-grid" style="margin-bottom:16px">
+        <div class="sc"><div class="sc-lbl">Total Campaigns</div><div class="sc-val">2,841</div></div>
+        <div class="sc"><div class="sc-lbl">Active</div><div class="sc-val" style="color:var(--green)">1,923</div></div>
+        <div class="sc"><div class="sc-lbl">Paused</div><div class="sc-val" style="color:var(--amber)">847</div></div>
+        <div class="sc"><div class="sc-lbl">Error</div><div class="sc-val" style="color:var(--red)">71</div></div>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Campaign</th><th>User</th><th>Objective</th><th>Budget/day</th><th>Reach</th><th>CTR</th><th>Spend</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="camp-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ REVENUE ═══ -->
+    <div id="pg-revenue" class="page">
+      <div class="stat-grid" style="margin-bottom:16px">
+        <div class="sc"><div class="sc-lbl">এই মাস</div><div class="sc-val" style="font-size:18px">৳4,82,310</div><div class="sc-sub up">↑ 18%</div></div>
+        <div class="sc"><div class="sc-lbl">গত মাস</div><div class="sc-val" style="font-size:18px">৳4,08,750</div><div class="sc-sub nt">Baseline</div></div>
+        <div class="sc"><div class="sc-lbl">এই বছর</div><div class="sc-val" style="font-size:18px">৳38,40,200</div><div class="sc-sub up">↑ 34% YoY</div></div>
+        <div class="sc"><div class="sc-lbl">Pending Payout</div><div class="sc-val" style="font-size:18px;color:var(--amber)">৳12,450</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">Payment Method Breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">💳 bKash</span><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">৳2,41,155 (50%)</span></div><div class="prog"><div class="prog-fill" style="width:50%;background:#E2136E"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">🟠 Nagad</span><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">৳1,20,578 (25%)</span></div><div class="prog"><div class="prog-fill" style="width:25%;background:#F7941D"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">💳 Card/SSL</span><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">৳96,462 (20%)</span></div><div class="prog"><div class="prog-fill" style="width:20%;background:var(--blue)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">🔵 Rocket</span><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">৳24,115 (5%)</span></div><div class="prog"><div class="prog-fill" style="width:5%;background:var(--purple)"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">সাম্প্রতিক Transactions</div>
+          <table class="tbl">
+            <thead><tr><th>User</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Rahim Textile</td><td style="color:var(--green);font-family:var(--fe);font-weight:700">৳1,499</td><td><span class="badge badge-green" style="font-size:10px">bKash</span></td><td><span class="badge badge-green">Paid</span></td></tr>
+              <tr><td>Salma Fashion</td><td style="color:var(--green);font-family:var(--fe);font-weight:700">৳499</td><td><span class="badge badge-blue" style="font-size:10px">Nagad</span></td><td><span class="badge badge-green">Paid</span></td></tr>
+              <tr><td>Tech Dhaka</td><td style="color:var(--green);font-family:var(--fe);font-weight:700">৳3,999</td><td><span class="badge" style="font-size:10px;background:rgba(139,92,246,.1);color:#C4B5FD">Card</span></td><td><span class="badge badge-green">Paid</span></td></tr>
+              <tr><td>Mama Kitchen</td><td style="color:var(--amber);font-family:var(--fe);font-weight:700">৳1,499</td><td><span class="badge badge-green" style="font-size:10px">bKash</span></td><td><span class="badge badge-amber">Pending</span></td></tr>
+              <tr><td>Hasan Store</td><td style="color:var(--red);font-family:var(--fe);font-weight:700">৳499</td><td><span class="badge badge-blue" style="font-size:10px">Nagad</span></td><td><span class="badge badge-red">Failed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SUBSCRIPTIONS ═══ -->
+    <div id="pg-subscriptions" class="page">
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <input class="inp" placeholder="🔍 User খুঁজুন..." style="flex:1">
+        <select class="select"><option>সব Plans</option><option>Basic ৳499</option><option>Pro ৳1,499</option><option>Agency ৳3,999</option></select>
+        <button class="btn btn-blue">+ Manual Subscription</button>
+      </div>
+      <div class="g3" style="margin-bottom:16px">
+        <div class="card" style="text-align:center"><div style="font-family:var(--fe);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Basic</div><div style="font-family:var(--fe);font-size:28px;font-weight:800;color:var(--white)">128</div><div style="font-family:var(--fn);font-size:12px;color:var(--muted2)">৳63,872/মাস</div></div>
+        <div class="card" style="text-align:center;border-color:var(--blue)"><div style="font-family:var(--fe);font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:8px">Pro ⭐</div><div style="font-family:var(--fe);font-size:28px;font-weight:800;color:var(--white)">214</div><div style="font-family:var(--fn);font-size:12px;color:var(--muted2)">৳3,20,986/মাস</div></div>
+        <div class="card" style="text-align:center"><div style="font-family:var(--fe);font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;margin-bottom:8px">Agency</div><div style="font-family:var(--fe);font-size:28px;font-weight:800;color:var(--white)">47</div><div style="font-family:var(--fn);font-size:12px;color:var(--muted2)">৳1,87,953/মাস</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Subscription Management</div>
+        <table class="tbl">
+          <thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>Start</th><th>Next Renewal</th><th>Campaigns Used</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Rahim Textile</td><td><span class="badge badge-blue">Pro</span></td><td style="font-family:var(--fe);font-weight:700;color:var(--green)">৳1,499</td><td>Jun 1, 2026</td><td>Jul 1, 2026</td><td><span style="font-family:var(--fe)">14/20</span></td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('edit-sub')">Edit</button></td></tr>
+            <tr><td>Salma Fashion</td><td><span class="badge badge-green">Basic</span></td><td style="font-family:var(--fe);font-weight:700;color:var(--green)">৳499</td><td>Jun 10, 2026</td><td>Jul 10, 2026</td><td><span style="font-family:var(--fe)">3/5</span></td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('edit-sub')">Edit</button></td></tr>
+            <tr><td>Karim Electronics</td><td><span class="badge badge-amber">Agency</span></td><td style="font-family:var(--fe);font-weight:700;color:var(--green)">৳3,999</td><td>May 15, 2026</td><td>Jun 15, 2026</td><td><span style="font-family:var(--fe)">67/∞</span></td><td><span class="badge badge-red">Expired</span></td><td><button class="btn btn-blue btn-sm">Renew</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ AI CONTENT ═══ -->
+    <div id="pg-content" class="page">
+      <div class="stat-grid" style="margin-bottom:16px">
+        <div class="sc"><div class="sc-lbl">AI Images Generated</div><div class="sc-val">14,823</div><div class="sc-sub nt">Total all time</div></div>
+        <div class="sc"><div class="sc-lbl">OpenAI Cost (এই মাস)</div><div class="sc-val" style="font-size:18px">$592.40</div><div class="sc-sub nt">≈ ৳65,164</div></div>
+        <div class="sc"><div class="sc-lbl">AI Campaigns (এই মাস)</div><div class="sc-val">1,247</div><div class="sc-sub up">↑ 23%</div></div>
+        <div class="sc"><div class="sc-lbl">Avg Image Quality</div><div class="sc-val">4.6★</div><div class="sc-sub up">User rating</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">API Usage Limits</div>
+          <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">OpenAI — Image Gen</span><span style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--amber)">80% used</span></div><div class="prog"><div class="prog-fill" style="width:80%;background:var(--amber)"></div></div></div>
+          <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">Anthropic — Targeting AI</span><span style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--green)">34% used</span></div><div class="prog"><div class="prog-fill" style="width:34%;background:var(--green)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">Facebook Marketing API</span><span style="font-family:var(--fe);font-size:12px;font-weight:700;color:var(--green)">22% used</span></div><div class="prog"><div class="prog-fill" style="width:22%;background:var(--blue)"></div></div></div>
+          <div style="margin-top:16px;display:flex;gap:8px"><button class="btn btn-blue btn-sm">Quota বাড়ান</button><button class="btn btn-ghost btn-sm">Usage Log</button></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent AI Generations</div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(37,99,235,.1)">🎨</div><div><div class="act-text"><strong>Salma Fashion</strong> — Jamdani Saree image (Feed 1200×628)</div><div class="act-time">3 min ago · $0.04</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(37,99,235,.1)">🎨</div><div><div class="act-text"><strong>Rahim Textile</strong> — Panjabi Story image (1080×1920)</div><div class="act-time">12 min ago · $0.08</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(37,99,235,.1)">🤖</div><div><div class="act-text"><strong>Karim Electronics</strong> — AI targeting generated</div><div class="act-time">18 min ago · $0.003</div></div></div>
+          <div class="act-item"><div class="act-icon" style="background:rgba(37,99,235,.1)">🎨</div><div><div class="act-text"><strong>Tech Dhaka</strong> — Earbuds Square image (1080×1080)</div><div class="act-time">25 min ago · $0.04</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FB ACCOUNTS ═══ -->
+    <div id="pg-fb-accounts" class="page">
+      <div class="stat-grid" style="margin-bottom:16px">
+        <div class="sc"><div class="sc-lbl">Connected Accounts</div><div class="sc-val">389</div></div>
+        <div class="sc"><div class="sc-lbl">Token Expired</div><div class="sc-val" style="color:var(--red)">23</div></div>
+        <div class="sc"><div class="sc-lbl">API Errors (24h)</div><div class="sc-val" style="color:var(--amber)">7</div></div>
+        <div class="sc"><div class="sc-lbl">Total Ad Spend</div><div class="sc-val" style="font-size:18px">৳2.1 Cr</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Facebook Ad Accounts</div>
+        <table class="tbl">
+          <thead><tr><th>User</th><th>Ad Account ID</th><th>Page</th><th>Token Status</th><th>Active Campaigns</th><th>Total Spend</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Rahim Textile</td><td style="font-family:var(--fe);color:var(--muted2)">act_1234567890</td><td>Rahim Textile BD</td><td><span class="badge badge-green">Valid (45d)</span></td><td style="font-family:var(--fe)">8</td><td style="font-family:var(--fe);color:var(--green)">৳84,200</td><td><button class="btn btn-ghost btn-sm">Details</button></td></tr>
+            <tr><td>Salma Fashion</td><td style="font-family:var(--fe);color:var(--muted2)">act_9876543210</td><td>Salma Collection</td><td><span class="badge badge-green">Valid (52d)</span></td><td style="font-family:var(--fe)">3</td><td style="font-family:var(--fe);color:var(--green)">৳21,000</td><td><button class="btn btn-ghost btn-sm">Details</button></td></tr>
+            <tr><td>Karim Electronics</td><td style="font-family:var(--fe);color:var(--muted2)">act_5432109876</td><td>Karim Tech</td><td><span class="badge badge-red">Expired</span></td><td style="font-family:var(--fe)">0</td><td style="font-family:var(--fe);color:var(--muted)">৳1,42,800</td><td><button class="btn btn-amber btn-sm" style="background:rgba(245,158,11,.1);color:var(--amber);border:1px solid rgba(245,158,11,.2)">Re-auth</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ SUPPORT ═══ -->
+    <div id="pg-support" class="page">
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">Open Tickets <span class="badge badge-red">3 open</span></div>
+          <div id="ticket-list">
+            <div class="plan-bar" style="cursor:pointer" onclick="openModal('ticket')">
+              <div class="plan-icon" style="background:rgba(239,68,68,.1)">🔴</div>
+              <div style="flex:1"><div style="font-family:var(--fn);font-size:13px;font-weight:600;color:var(--white)">Payment নেওয়া হয়েছে কিন্তু campaign হয়নি</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">Rahim Textile · 2 min ago</div></div>
+              <span class="badge badge-red">Urgent</span>
+            </div>
+            <div class="plan-bar" style="cursor:pointer;margin-top:8px" onclick="openModal('ticket')">
+              <div class="plan-icon" style="background:rgba(245,158,11,.1)">🟡</div>
+              <div style="flex:1"><div style="font-family:var(--fn);font-size:13px;font-weight:600;color:var(--white)">Facebook ad account connect হচ্ছে না</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">Salma Fashion · 1 hr ago</div></div>
+              <span class="badge badge-amber">Medium</span>
+            </div>
+            <div class="plan-bar" style="cursor:pointer;margin-top:8px" onclick="openModal('ticket')">
+              <div class="plan-icon" style="background:rgba(37,99,235,.1)">🔵</div>
+              <div style="flex:1"><div style="font-family:var(--fn);font-size:13px;font-weight:600;color:var(--white)">AI image quality ভালো না</div><div style="font-family:var(--fn);font-size:11px;color:var(--muted)">Tech Dhaka · 3 hr ago</div></div>
+              <span class="badge badge-blue">Low</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Support Stats</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="card2" style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fn);font-size:13px;color:var(--muted2)">Avg Response Time</span><span style="font-family:var(--fe);font-size:15px;font-weight:700;color:var(--white)">2.4 hrs</span></div>
+            <div class="card2" style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fn);font-size:13px;color:var(--muted2)">Resolved this week</span><span style="font-family:var(--fe);font-size:15px;font-weight:700;color:var(--green)">47</span></div>
+            <div class="card2" style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fn);font-size:13px;color:var(--muted2)">Satisfaction Rating</span><span style="font-family:var(--fe);font-size:15px;font-weight:700;color:var(--amber)">4.2★</span></div>
+            <div class="card2" style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fn);font-size:13px;color:var(--muted2)">Open tickets</span><span style="font-family:var(--fe);font-size:15px;font-weight:700;color:var(--red)">3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ API KEYS ═══ -->
+    <div id="pg-api-keys" class="page">
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Production API Keys</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="card2"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">🤖 Anthropic API Key</span><span class="badge badge-green">Active</span></div><div style="display:flex;gap:8px"><input class="inp" type="password" value="sk-ant-api03-xxxxxxxxxxxxxxxxxxxx" style="flex:1;font-family:var(--fe)"><button class="btn btn-ghost btn-sm">Show</button><button class="btn btn-blue btn-sm">Update</button></div></div>
+          <div class="card2"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">🎨 OpenAI API Key</span><span class="badge badge-amber">80% quota used</span></div><div style="display:flex;gap:8px"><input class="inp" type="password" value="sk-proj-xxxxxxxxxxxxxxxxxxxx" style="flex:1;font-family:var(--fe)"><button class="btn btn-ghost btn-sm">Show</button><button class="btn btn-blue btn-sm">Update</button></div></div>
+          <div class="card2"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">📘 Facebook App ID</span><span class="badge badge-green">Active</span></div><div style="display:flex;gap:8px"><input class="inp" value="1234567890123456" style="flex:1;font-family:var(--fe)"><button class="btn btn-ghost btn-sm">Copy</button><button class="btn btn-blue btn-sm">Update</button></div></div>
+          <div class="card2"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">🔒 Facebook App Secret</span><span class="badge badge-green">Active</span></div><div style="display:flex;gap:8px"><input class="inp" type="password" value="abcdef1234567890abcdef" style="flex:1;font-family:var(--fe)"><button class="btn btn-ghost btn-sm">Show</button><button class="btn btn-blue btn-sm">Update</button></div></div>
+          <div class="card2"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-family:var(--fe);font-size:13px;font-weight:700;color:var(--white)">💳 SSLCommerz Store ID</span><span class="badge badge-green">Sandbox → Production</span></div><div style="display:flex;gap:8px"><input class="inp" value="runads_live" style="flex:1;font-family:var(--fe)"><button class="btn btn-blue btn-sm">Update</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div id="pg-settings" class="page">
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">Platform Settings</div>
+          <div class="form-row"><label class="form-label">Platform Name</label><input class="inp" value="RunAds"></div>
+          <div class="form-row"><label class="form-label">Support Email</label><input class="inp" value="support@runads.live"></div>
+          <div class="form-row"><label class="form-label">Default Campaign Status</label><select class="select" style="width:100%"><option>PAUSED (recommended)</option><option>ACTIVE</option></select></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);margin-top:8px"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">Maintenance Mode</span><button class="tog" onclick="this.classList.toggle('on')"></button></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border)"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">নতুন Registration</span><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border)"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">Email Notifications</span><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+          <button class="btn btn-blue" style="margin-top:14px;width:100%">Save Settings</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Pricing Settings</div>
+          <div class="form-row"><label class="form-label">Basic Plan Price (৳)</label><input class="inp" value="499" type="number"></div>
+          <div class="form-row"><label class="form-label">Basic Plan — Campaigns/month</label><input class="inp" value="5" type="number"></div>
+          <div class="form-row"><label class="form-label">Pro Plan Price (৳)</label><input class="inp" value="1499" type="number"></div>
+          <div class="form-row"><label class="form-label">Pro Plan — Campaigns/month</label><input class="inp" value="20" type="number"></div>
+          <div class="form-row"><label class="form-label">Agency Plan Price (৳)</label><input class="inp" value="3999" type="number"></div>
+          <div class="form-row"><label class="form-label">Trial Period (days)</label><input class="inp" value="7" type="number"></div>
+          <button class="btn btn-blue" style="width:100%">Update Pricing</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LOGS ═══ -->
+    <div id="pg-logs" class="page">
+      <div style="display:flex;gap:10px;margin-bottom:14px">
+        <select class="select"><option>সব Logs</option><option>Error</option><option>Warning</option><option>Info</option></select>
+        <select class="select"><option>Last 24 hours</option><option>Last 7 days</option><option>Last 30 days</option></select>
+        <input class="inp" placeholder="Filter by user or action..." style="flex:1">
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fe);font-size:12px;display:flex;flex-direction:column;gap:2px" id="log-output"></div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+
+<!-- ═══ MODALS ═══ -->
+<div class="overlay" id="modal-overlay" onclick="closeModal(event)">
+  <!-- Add User Modal -->
+  <div class="modal" id="modal-add-user" style="display:none">
+    <div class="modal-title">নতুন User তৈরি করুন <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="form-row"><label class="form-label">নাম / Business Name</label><input class="inp" placeholder="Rahim Textile"></div>
+    <div class="form-row"><label class="form-label">Email</label><input class="inp" type="email" placeholder="user@example.com"></div>
+    <div class="form-row"><label class="form-label">Phone</label><input class="inp" placeholder="+880 1X XXXX XXXX"></div>
+    <div class="form-row"><label class="form-label">Plan</label><select class="select" style="width:100%"><option>Basic — ৳499</option><option>Pro — ৳1,499</option><option>Agency — ৳3,999</option></select></div>
+    <div class="form-row"><label class="form-label">Trial দিন (days)</label><input class="inp" type="number" value="7"></div>
+    <div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn btn-blue" style="flex:1">User তৈরি করুন</button></div>
+  </div>
+  <!-- Edit Subscription Modal -->
+  <div class="modal" id="modal-edit-sub" style="display:none">
+    <div class="modal-title">Subscription Edit করুন <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="form-row"><label class="form-label">Plan পরিবর্তন করুন</label><select class="select" style="width:100%"><option>Basic — ৳499</option><option selected>Pro — ৳1,499</option><option>Agency — ৳3,999</option></select></div>
+    <div class="form-row"><label class="form-label">Extra Campaigns দিন</label><input class="inp" type="number" value="0" placeholder="0"></div>
+    <div class="form-row"><label class="form-label">Expiry Date বাড়ান</label><input class="inp" type="date"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--border)"><span style="font-family:var(--fn);font-size:13px;color:var(--white)">Subscription Pause করুন</span><button class="tog" onclick="this.classList.toggle('on')"></button></div>
+    <div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn btn-blue" style="flex:1">Save Changes</button></div>
+  </div>
+  <!-- Support Ticket Modal -->
+  <div class="modal" id="modal-ticket" style="display:none">
+    <div class="modal-title">Support Ticket <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="card2" style="margin-bottom:14px"><div style="font-family:var(--fn);font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px">Payment নেওয়া হয়েছে কিন্তু campaign হয়নি</div><div style="font-family:var(--fn);font-size:12px;color:var(--muted2)">Rahim Textile · Jun 25, 2026 · 2:14 AM</div></div>
+    <div class="card2" style="margin-bottom:14px"><div style="font-family:var(--fn);font-size:13px;color:var(--muted2);line-height:1.8">bKash-এ ৳1,499 দিয়েছি। Platform-এ Pro show করছে কিন্তু campaign create করতে গেলে "payment pending" বলছে। Please fix করুন।</div></div>
+    <div class="form-row"><label class="form-label">Admin Reply</label><textarea class="inp" rows="3" placeholder="আপনার সমস্যা দেখছি..."></textarea></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-green btn-sm">✓ Resolve</button><button class="btn btn-blue" style="flex:1">Reply পাঠান</button></div>
+  </div>
+</div>
+
+<script>
+// ── Navigation ──
+function go(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav').forEach(n => n.classList.remove('active'));
+  const pg = document.getElementById('pg-' + page);
+  if (pg) pg.classList.add('active');
+  if (el) el.classList.add('active');
+  else {
+    const navs = document.querySelectorAll('.nav');
+    navs.forEach(n => { if (n.textContent.includes(page)) n.classList.add('active'); });
+  }
+  const titles = { dashboard:'Dashboard', users:'Users Management', campaigns:'Campaigns', revenue:'Revenue & Payments', subscriptions:'Subscriptions', content:'AI Content', 'fb-accounts':'Facebook Accounts', support:'Customer Support', 'api-keys':'API Keys', settings:'Settings', logs:'System Logs' };
+  document.getElementById('page-title').textContent = titles[page] || page;
+}
+
+// ── Modals ──
+function openModal(id) {
+  document.getElementById('modal-overlay').classList.add('open');
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const m = document.getElementById('modal-' + id);
+  if (m) m.style.display = 'block';
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+// ── Notifications ──
+function toggleNotif() {
+  document.getElementById('notif-panel').classList.toggle('open');
+}
+function markRead() {
+  document.querySelectorAll('.notif-dot2').forEach(d => d.classList.add('read'));
+  document.getElementById('notif-dot').style.display = 'none';
+}
+document.addEventListener('click', e => {
+  const panel = document.getElementById('notif-panel');
+  if (!panel.contains(e.target) && !e.target.closest('.tb-notif')) panel.classList.remove('open');
+});
+
+// ── Revenue Chart ──
+const revData = [48200, 52100, 61400, 44300, 72800, 68200, 83100];
+const maxRev = Math.max(...revData);
+const chart = document.getElementById('rev-chart');
+if (chart) {
+  revData.forEach(v => {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    b.style.height = (v / maxRev * 100) + '%';
+    b.title = '৳' + v.toLocaleString();
+    chart.appendChild(b);
+  });
+}
+
+// ── Users Table ──
+const users = [
+  { name:'Rahim Textile', email:'rahim@textile.com', plan:'Pro', campaigns:14, revenue:'৳1,499', fb:'✅', joined:'Jun 1', status:'Active' },
+  { name:'Salma Fashion', email:'salma@fashion.bd', plan:'Basic', campaigns:3, revenue:'৳499', fb:'✅', joined:'Jun 10', status:'Active' },
+  { name:'Karim Electronics', email:'karim@elec.com', plan:'Agency', campaigns:67, revenue:'৳3,999', fb:'❌', joined:'May 15', status:'Expired' },
+  { name:"Mama's Kitchen", email:'mamas@kitchen.bd', plan:'Pro', campaigns:9, revenue:'৳1,499', fb:'✅', joined:'Jun 18', status:'Active' },
+  { name:'Tech Dhaka', email:'tech@dhaka.com', plan:'Agency', campaigns:32, revenue:'৳3,999', fb:'✅', joined:'Apr 20', status:'Active' },
+  { name:'Hasan Store', email:'hasan@store.bd', plan:'Basic', campaigns:1, revenue:'৳499', fb:'✅', joined:'Jun 22', status:'Trial' },
+];
+const planColors = { Pro:'badge-blue', Basic:'badge-green', Agency:'badge-amber' };
+const statusColors = { Active:'badge-green', Expired:'badge-red', Trial:'badge-purple' };
+const tbl = document.getElementById('user-table');
+if (tbl) {
+  users.forEach(u => {
+    tbl.innerHTML += `<tr>
+      <td><div style="font-weight:600">${u.name}</div><div style="font-size:11px;color:var(--muted);font-family:var(--fe)">${u.email}</div></td>
+      <td><span class="badge ${planColors[u.plan]||'badge-blue'}">${u.plan}</span></td>
+      <td style="font-family:var(--fe)">${u.campaigns}</td>
+      <td style="font-family:var(--fe);color:var(--green)">${u.revenue}</td>
+      <td>${u.fb}</td>
+      <td style="font-family:var(--fe);color:var(--muted2)">${u.joined}</td>
+      <td><span class="badge ${statusColors[u.status]||'badge-blue'}">${u.status}</span></td>
+      <td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('edit-sub')">Edit</button><button class="btn btn-red btn-sm">Ban</button></div></td>
+    </tr>`;
+  });
+}
+
+// ── Campaigns Table ──
+const camps = [
+  { name:"Men's Leather Wallet — Sales", user:'Rahim Textile', obj:'Sales', budget:'৳500', reach:'12,400', ctr:'3.2%', spend:'৳3,500', status:'Active' },
+  { name:'Wireless Earbuds Pro — Traffic', user:'Salma Fashion', obj:'Traffic', budget:'৳1,000', reach:'35,830', ctr:'4.5%', spend:'৳7,000', status:'Active' },
+  { name:'Jamdani Saree — Awareness', user:'Karim Electronics', obj:'Awareness', budget:'৳300', reach:'0', ctr:'—', spend:'৳0', status:'Error' },
+  { name:'Panjabi Eid Special — Sales', user:"Mama's Kitchen", obj:'Sales', budget:'৳800', reach:'28,100', ctr:'2.9%', spend:'৳5,600', status:'Active' },
+  { name:'Handmade Bag — Engagement', user:'Hasan Store', obj:'Engagement', budget:'৳200', reach:'4,200', ctr:'1.8%', spend:'৳1,200', status:'Paused' },
+];
+const cstatus = { Active:'badge-green', Paused:'badge-amber', Error:'badge-red' };
+const ctbl = document.getElementById('camp-table');
+if (ctbl) {
+  camps.forEach(c => {
+    ctbl.innerHTML += `<tr>
+      <td><div style="font-weight:600;font-size:12.5px">${c.name}</div></td>
+      <td style="font-size:12px">${c.user}</td>
+      <td><span class="badge badge-blue" style="font-size:10px">${c.obj}</span></td>
+      <td style="font-family:var(--fe)">${c.budget}</td>
+      <td style="font-family:var(--fe)">${c.reach}</td>
+      <td style="font-family:var(--fe);color:var(--green)">${c.ctr}</td>
+      <td style="font-family:var(--fe);color:var(--amber)">${c.spend}</td>
+      <td><span class="badge ${cstatus[c.status]}">${c.status}</span></td>
+      <td><div style="display:flex;gap:5px"><button class="btn btn-ghost btn-sm">View</button>${c.status==='Error'?'<button class="btn btn-red btn-sm">Fix</button>':''}</div></td>
+    </tr>`;
+  });
+}
+
+// ── Logs ──
+const logLines = [
+  {t:'ERROR',c:'var(--red)',msg:'[FB-API] Campaign create failed for act_5432109876 — Error code 2654'},
+  {t:'WARN',c:'var(--amber)',msg:'[OpenAI] Rate limit approaching — 80% quota used'},
+  {t:'INFO',c:'var(--green)',msg:'[CAMPAIGN] Campaign 23849201847 created successfully for user rahim@textile.com'},
+  {t:'INFO',c:'var(--green)',msg:'[PAYMENT] bKash payment ৳1499 confirmed — TXN: BK20260625001234'},
+  {t:'INFO',c:'var(--bluel)',msg:'[AI-IMAGE] DALL-E 3 image generated — 1200x628px — $0.04'},
+  {t:'WARN',c:'var(--amber)',msg:'[FB-TOKEN] Token expiring in 5 days for user karim@elec.com'},
+  {t:'INFO',c:'var(--green)',msg:'[USER] New registration: salma@fashion.bd — Plan: Basic'},
+  {t:'INFO',c:'var(--green)',msg:'[CAMPAIGN] 3 campaigns activated via scheduled job at 06:00 AM'},
+  {t:'ERROR',c:'var(--red)',msg:'[PAYMENT] Nagad payment failed — TXN: NG20260625005678 — Insufficient funds'},
+  {t:'INFO',c:'var(--bluel)',msg:'[AI-TARGETING] Targeting generated for product: leather-wallet — Age 22-45, Dhaka'},
+];
+const lo = document.getElementById('log-output');
+if (lo) {
+  logLines.forEach((l,i) => {
+    const now = new Date(Date.now() - i * 420000);
+    const ts = now.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    lo.innerHTML += `<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:12px;align-items:baseline">
+      <span style="color:var(--muted);min-width:70px;font-size:11px">${ts}</span>
+      <span style="color:${l.c};min-width:40px;font-size:11px;font-weight:700">${l.t}</span>
+      <span style="color:var(--muted2);font-size:11.5px">${l.msg}</span>
+    </div>`;
+  });
+}
+</script>
+</body>
+</html>

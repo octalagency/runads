@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RunAds</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f2f5;min-height:100vh;display:flex}
+.sidebar{width:200px;background:#fff;border-right:1px solid #e4e6ea;height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;padding:0}
+.main{margin-left:200px;padding:1.5rem;min-height:100vh;flex:1}
+.logo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e4e6ea}
+.logo-icon{width:30px;height:30px;border-radius:8px;background:#1877F2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.logo-text{font-size:14px;font-weight:600;color:#1c1e21}
+.logo-sub{font-size:10px;color:#65676b}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;font-size:13px;color:#65676b;transition:all .15s;border-left:3px solid transparent}
+.nav-item:hover{background:#f0f2f5;color:#1c1e21}
+.nav-item.active{background:#e7f0fd;color:#1877F2;border-left-color:#1877F2;font-weight:500}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.card{background:#fff;border:1px solid #e4e6ea;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.btn-primary{background:#1877F2;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;cursor:pointer;font-weight:500;transition:background .15s}
+.btn-primary:hover{background:#166fe5}
+.btn-primary:disabled{background:#bcc0c4;cursor:not-allowed}
+.btn-secondary{background:#fff;color:#1c1e21;border:1px solid #ccd0d5;border-radius:8px;padding:9px 18px;font-size:13px;cursor:pointer;font-weight:500}
+.btn-secondary:hover{background:#f0f2f5}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+.stat-box{background:#fff;border:1px solid #e4e6ea;border-radius:10px;padding:14px}
+.stat-val{font-size:20px;font-weight:600;color:#1c1e21}
+.stat-lbl{font-size:11px;color:#65676b;margin-bottom:4px}
+.stat-up{font-size:10px;color:#1a7f37}
+.badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500}
+.badge-green{background:#d3f9d8;color:#1a7f37}
+.badge-amber{background:#fff3cd;color:#856404}
+.badge-red{background:#f8d7da;color:#842029}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.page-title{font-size:18px;font-weight:600;color:#1c1e21;margin-bottom:4px}
+.page-sub{font-size:13px;color:#65676b;margin-bottom:1.25rem}
+.step-bar{display:flex;align-items:center;margin-bottom:1.5rem}
+.step-item{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:13px;left:50%;width:100%;height:2px;background:#e4e6ea;z-index:0}
+.step-item.done::after{background:#1877F2}
+.step-dot{width:26px;height:26px;border-radius:50%;border:2px solid #ccd0d5;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#65676b;position:relative;z-index:1}
+.step-item.done .step-dot{background:#1877F2;border-color:#1877F2;color:#fff}
+.step-item.active .step-dot{border-color:#1877F2;color:#1877F2}
+.step-lbl{font-size:10px;color:#65676b;margin-top:4px;text-align:center}
+.step-item.active .step-lbl{color:#1877F2;font-weight:500}
+.obj-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #e4e6ea;border-radius:8px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.obj-row:hover{border-color:#1877F2}
+.obj-row.sel{border-color:#1877F2;background:#e7f0fd}
+.obj-radio{width:16px;height:16px;border-radius:50%;border:2px solid #ccd0d5;flex-shrink:0}
+.obj-row.sel .obj-radio{background:#1877F2;border-color:#1877F2;box-shadow:inset 0 0 0 3px #fff}
+.obj-icon{width:32px;height:32px;background:#f0f2f5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.obj-name{font-size:13px;font-weight:500;color:#1c1e21}
+.obj-desc{font-size:11px;color:#65676b}
+.budget-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.chip{padding:10px;text-align:center;border-radius:8px;cursor:pointer;border:1px solid #e4e6ea;font-size:13px;font-weight:500;transition:all .15s}
+.chip:hover{border-color:#1877F2}
+.chip.sel{border:2px solid #1877F2;background:#e7f0fd;color:#1877F2}
+.input-group{margin-bottom:14px}
+.input-group label{display:block;font-size:12px;color:#65676b;margin-bottom:5px;font-weight:500}
+.input-group input,.input-group select,.input-group textarea{width:100%;padding:8px 11px;border:1px solid #ccd0d5;border-radius:8px;font-size:13px;color:#1c1e21;background:#fff;outline:none}
+.input-group input:focus,.input-group select:focus{border-color:#1877F2;box-shadow:0 0 0 2px rgba(24,119,242,.15)}
+.prog-bar{height:4px;background:#e4e6ea;border-radius:2px;overflow:hidden;margin:10px 0}
+.prog-fill{height:100%;background:#1877F2;border-radius:2px;transition:width .4s}
+.log-line{font-size:12px;color:#1a7f37;padding:3px 0;display:flex;align-items:center;gap:6px}
+.fb-ad-box{border:1px solid #e4e6ea;border-radius:10px;overflow:hidden;max-width:320px}
+.fb-header{display:flex;align-items:center;gap:8px;padding:10px}
+.fb-avatar{width:34px;height:34px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.fb-page-name{font-size:13px;font-weight:600;color:#1c1e21}
+.fb-sponsored{font-size:11px;color:#65676b}
+.fb-img{width:100%;height:180px;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.fb-footer{background:#f0f2f5;padding:10px 12px}
+.fb-headline{font-size:14px;font-weight:600;color:#1c1e21}
+.fb-url{font-size:10px;color:#65676b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.fb-cta{display:inline-block;background:#e4e6ea;color:#1c1e21;border-radius:6px;padding:5px 14px;font-size:12px;font-weight:600;margin-top:8px;cursor:pointer}
+.toggle-sw{width:34px;height:18px;border-radius:9px;background:#ccd0d5;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle-sw.on{background:#1877F2}
+.toggle-sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.toggle-sw.on::after{left:18px}
+.camp-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f5}
+.camp-row:last-child{border-bottom:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag{display:inline-block;background:#f0f2f5;border-radius:20px;font-size:11px;padding:3px 10px;margin:2px;color:#1c1e21}
+.info-box{background:#e7f3ff;border-radius:8px;padding:10px 14px;font-size:12px;color:#1877F2;margin-bottom:14px}
+.success-icon{width:56px;height:56px;border-radius:50%;background:#d3f9d8;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:24px}
+.nav-footer{margin-top:auto;padding:12px 16px;border-top:1px solid #e4e6ea}
+.user-row{display:flex;align-items:center;gap:8px}
+.user-av{width:28px;height:28px;border-radius:50%;background:#e7f0fd;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#1877F2}
+.user-name{font-size:12px;font-weight:500;color:#1c1e21}
+.user-plan{font-size:10px;color:#65676b}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">AG</div>
+    <div><div class="logo-text">RunAds</div><div class="logo-sub">AI Ads Platform</div></div>
+  </div>
+  <div class="nav-item active" id="nav-dashboard" onclick="go('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+  <div class="nav-item" id="nav-create" onclick="go('create')"><span class="nav-icon">➕</span> New Campaign</div>
+  <div class="nav-item" id="nav-campaigns" onclick="go('campaigns')"><span class="nav-icon">📢</span> Campaigns</div>
+  <div class="nav-item" id="nav-connect" onclick="go('connect')"><span class="nav-icon">🔗</span> Connect Facebook</div>
+  <div class="nav-item" id="nav-billing" onclick="go('billing')"><span class="nav-icon">💳</span> Subscription</div>
+  <div class="nav-item" id="nav-settings" onclick="go('settings')"><span class="nav-icon">⚙️</span> Settings</div>
+  <div class="nav-footer">
+    <div class="user-row">
+      <div class="user-av">OA</div>
+      <div><div class="user-name">Octal Agency</div><div class="user-plan">Pro Plan · 14 campaigns left</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="pg-dashboard">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+    <div><div class="page-title">Dashboard</div><div class="page-sub">Last 7 days performance</div></div>
+    <button class="btn-primary" onclick="go('create')">➕ New Campaign</button>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-lbl">Total reach</div><div class="stat-val">48,230</div><div class="stat-up">↑ 12% this week</div></div>
+    <div class="stat-box"><div class="stat-lbl">Total clicks</div><div class="stat-val">1,842</div><div class="stat-up">↑ 8% this week</div></div>
+    <div class="stat-box"><div class="stat-lbl">Ad spend</div><div class="stat-val">৳3,500</div><div style="font-size:10px;color:#65676b">7 days active</div></div>
+    <div class="stat-box"><div class="stat-lbl">Avg. CTR</div><div class="stat-val">3.8%</div><div class="stat-up">↑ Good</div></div>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:600;color:#1c1e21;margin-bottom:12px">Active campaigns</div>
+    <div class="camp-row">
+      <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">Men's Leather Wallet — Sales</div><div style="font-size:11px;color:#65676b">৳500/day · Dhaka, Chattogram · Age 22–45</div></div>
+      <div style="text-align:right;margin-right:8px"><div style="font-size:13px;font-weight:500">12,400</div><div style="font-size:10px;color:#65676b">CTR 3.2%</div></div>
+      <span class="badge badge-green">Active</span>
+    </div>
+    <div class="camp-row">
+      <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">Wireless Earbuds Pro — Traffic</div><div style="font-size:11px;color:#65676b">৳1,000/day · All BD · Age 18–35</div></div>
+      <div style="text-align:right;margin-right:8px"><div style="font-size:13px;font-weight:500">35,830</div><div style="font-size:10px;color:#65676b">CTR 4.5%</div></div>
+      <span class="badge badge-green">Active</span>
+    </div>
+    <div class="camp-row">
+      <div class="toggle-sw" onclick="this.classList.toggle('on')"></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">Jamdani Saree — Awareness</div><div style="font-size:11px;color:#65676b">৳300/day · Dhaka, Sylhet · Age 25–55</div></div>
+      <div style="text-align:right;margin-right:8px"><div style="font-size:13px;font-weight:500">0</div><div style="font-size:10px;color:#65676b">Paused</div></div>
+      <span class="badge badge-amber">Paused</span>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card"><div style="font-size:13px;font-weight:600;margin-bottom:10px">AI recommendations</div>
+      <div style="font-size:12px;color:#65676b;line-height:2">
+        <div>💡 Leather Wallet campaign-এর budget ৳200 বাড়ালে reach 40% বাড়বে</div>
+        <div>🎯 Saree campaign Eid season-এ চালু করুন — CTR 3× বেশি হবে</div>
+        <div>📸 Earbuds-এর video ad try করুন — Story format ভালো কাজ করবে</div>
+      </div>
+    </div>
+    <div class="card"><div style="font-size:13px;font-weight:600;margin-bottom:10px">This month</div>
+      <div style="font-size:12px;line-height:2.2">
+        <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Campaigns created</span><span style="font-weight:500">6</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Total spend</span><span style="font-weight:500">৳15,400</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Total conversions</span><span style="font-weight:500">234</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Plan usage</span><span style="font-weight:500">6/20 campaigns</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE CAMPAIGN -->
+<div id="pg-create" style="display:none">
+  <div class="page-title">Create new campaign</div>
+  <div class="page-sub">Product URL দিলে AI বাকি সব করবে</div>
+  <div class="step-bar" id="stepbar">
+    <div class="step-item active" id="si0"><div class="step-dot">1</div><div class="step-lbl">Product</div></div>
+    <div class="step-item" id="si1"><div class="step-dot">2</div><div class="step-lbl">Objective</div></div>
+    <div class="step-item" id="si2"><div class="step-dot">3</div><div class="step-lbl">Budget</div></div>
+    <div class="step-item" id="si3"><div class="step-dot">4</div><div class="step-lbl">Preview</div></div>
+    <div class="step-item" id="si4"><div class="step-dot">5</div><div class="step-lbl">Launch</div></div>
+  </div>
+
+  <!-- Step 0 -->
+  <div id="cs0" class="card">
+    <div style="font-size:14px;font-weight:600;margin-bottom:14px">Product link দিন</div>
+    <div class="input-group"><label>Product URL *</label><input id="i-url" type="url" placeholder="https://yourshop.com/product/..."></div>
+    <div class="two-col">
+      <div class="input-group"><label>Facebook Ad Account ID</label><input id="i-acc" placeholder="act_1234567890"></div>
+      <div class="input-group"><label>Facebook Page ID</label><input id="i-page" placeholder="9876543210"></div>
+    </div>
+    <div class="input-group"><label>Facebook Access Token <span style="color:#1877F2;font-size:10px">← Connect page থেকে auto-fill</span></label><input id="i-token" type="password" placeholder="EAAxxxxxxxx..."></div>
+    <div class="info-box">💡 Facebook connect না করলেও AI Preview দেখতে পারবেন</div>
+    <button class="btn-primary" onclick="goCS(1)">পরবর্তী ধাপ →</button>
+  </div>
+
+  <!-- Step 1 -->
+  <div id="cs1" style="display:none">
+    <div class="card" style="margin-bottom:10px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px">Choose a campaign objective</div>
+      <div class="input-group" style="margin-bottom:0"><label>Buying type</label>
+        <select id="i-buying"><option value="AUCTION">Auction</option><option value="RESERVED">Reserved</option></select>
+      </div>
+    </div>
+    <div class="card">
+      <div id="obj-list">
+        <div class="obj-row sel" onclick="selObj(this,'OUTCOME_AWARENESS')"><div class="obj-radio"></div><div class="obj-icon">📢</div><div><div class="obj-name">Awareness</div><div class="obj-desc">Brand ও product সম্পর্কে মানুষকে জানাও</div></div></div>
+        <div class="obj-row" onclick="selObj(this,'OUTCOME_TRAFFIC')"><div class="obj-radio"></div><div class="obj-icon">🖱️</div><div><div class="obj-name">Traffic</div><div class="obj-desc">Website বা app-এ ভিজিটর পাঠাও</div></div></div>
+        <div class="obj-row" onclick="selObj(this,'OUTCOME_ENGAGEMENT')"><div class="obj-radio"></div><div class="obj-icon">💬</div><div><div class="obj-name">Engagement</div><div class="obj-desc">Post like, comment, share বাড়াও</div></div></div>
+        <div class="obj-row" onclick="selObj(this,'OUTCOME_LEADS')"><div class="obj-radio"></div><div class="obj-icon">🎯</div><div><div class="obj-name">Leads</div><div class="obj-desc">Customer-দের info সংগ্রহ করো</div></div></div>
+        <div class="obj-row" onclick="selObj(this,'OUTCOME_APP_PROMOTION')"><div class="obj-radio"></div><div class="obj-icon">📱</div><div><div class="obj-name">App promotion</div><div class="obj-desc">App install বাড়াও</div></div></div>
+        <div class="obj-row" onclick="selObj(this,'OUTCOME_SALES')"><div class="obj-radio"></div><div class="obj-icon">🛍️</div><div><div class="obj-name">Sales</div><div class="obj-desc">Product বিক্রি ও conversion বাড়াও</div></div></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn-secondary" onclick="goCS(0)">← Back</button>
+        <button class="btn-primary" onclick="goCS(2)" style="flex:1">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="cs2" style="display:none" class="card">
+    <div style="font-size:14px;font-weight:600;margin-bottom:14px">Daily budget set করুন</div>
+    <div class="budget-chips">
+      <div class="chip sel" onclick="pickBudget(this,300)">৳300</div>
+      <div class="chip" onclick="pickBudget(this,500)">৳500</div>
+      <div class="chip" onclick="pickBudget(this,1000)">৳1,000</div>
+      <div class="chip" onclick="pickBudget(this,2000)">৳2,000</div>
+      <div class="chip" onclick="pickBudget(this,5000)">৳5,000</div>
+      <div class="chip" onclick="pickBudget(this,10000)">৳10,000</div>
+    </div>
+    <div class="input-group"><label>Custom amount (BDT)</label><input type="number" id="i-budget" value="300" min="100" oninput="calcBudget()"></div>
+    <div class="info-box" id="budget-info">Monthly estimate: ৳9,000 · Approx. 9,000–18,000 reach/day</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-secondary" onclick="goCS(1)">← Back</button>
+      <button class="btn-primary" onclick="startPreview()" style="flex:1" id="prev-btn">AI Preview দেখুন →</button>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="cs3" style="display:none">
+    <div id="loading-box" class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px">AI analyze করছে...</div>
+      <div class="prog-bar"><div class="prog-fill" id="pbar" style="width:0%"></div></div>
+      <div id="log-box"></div>
+    </div>
+    <div id="preview-box" style="display:none">
+      <div class="two-col" style="margin-bottom:10px">
+        <div class="card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px">AI-generated ad creative</div>
+          <div class="fb-ad-box">
+            <div class="fb-header">
+              <div class="fb-avatar">S</div>
+              <div><div class="fb-page-name">ShopBD</div><div class="fb-sponsored">Sponsored · 🌐</div></div>
+            </div>
+            <div style="padding:0 10px 8px;font-size:12px;color:#1c1e21" id="p-body">আমাদের সেরা পণ্য এখন বিশেষ ছাড়ে পাওয়া যাচ্ছে!</div>
+            <div class="fb-img" id="p-img">
+              <span style="font-size:36px">🎨</span>
+              <span style="font-size:11px;color:#C9A84C;font-weight:500">AI GENERATED IMAGE</span>
+              <span style="font-size:10px;color:rgba(255,255,255,.5)">DALL-E 3 · 1200×628px</span>
+            </div>
+            <div class="fb-footer">
+              <div class="fb-url" id="p-url">yourshop.com</div>
+              <div class="fb-headline" id="p-head">Special offer — today only!</div>
+              <div style="font-size:11px;color:#65676b" id="p-desc">Free delivery all over BD</div>
+              <div class="fb-cta" id="p-cta">Shop Now</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:6px">
+            <span class="badge badge-blue">Feed</span>
+            <span class="badge" style="background:#f0f0f0;color:#1c1e21">Story</span>
+            <span class="badge" style="background:#f0f0f0;color:#1c1e21">Carousel</span>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:10px">
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px">AI targeting</div>
+            <div style="font-size:12px;line-height:2.2;color:#1c1e21">
+              <div>👥 Age: <span id="p-age" style="font-weight:500">22–45</span></div>
+              <div>📍 Location: <span id="p-loc" style="font-weight:500">Dhaka, Chattogram</span></div>
+              <div>👁️ Est. reach: <span id="p-reach" style="font-weight:500">18,000–35,000/day</span></div>
+            </div>
+            <div style="margin-top:8px" id="p-tags"></div>
+          </div>
+          <div class="card">
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px">Campaign summary</div>
+            <div style="font-size:12px;line-height:2.2">
+              <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Objective</span><span id="p-obj" style="font-weight:500">Sales</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Buying type</span><span style="font-weight:500">Auction</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Daily budget</span><span id="p-bud" style="font-weight:500">৳300</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#65676b">Status</span><span class="badge badge-amber">Paused</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-secondary" onclick="goCS(2)">← Edit</button>
+        <button class="btn-primary" onclick="launchCampaign()" style="flex:1" id="launch-btn">🚀 Launch Campaign →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div id="cs4" style="display:none" class="card">
+    <div style="text-align:center;padding:1rem 0">
+      <div class="success-icon">✅</div>
+      <div style="font-size:16px;font-weight:600;color:#1c1e21;margin-bottom:8px">Campaign successfully created!</div>
+      <div style="font-size:12px;color:#65676b;margin-bottom:1.25rem">Campaign PAUSED আছে। Facebook Ads Manager-এ গিয়ে review করে ACTIVE করুন।</div>
+      <div style="background:#f8f9fa;border-radius:8px;padding:12px;text-align:left;margin-bottom:1.25rem;font-family:monospace;font-size:11px;color:#1c1e21" id="result-ids">Loading...</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn-secondary" onclick="go('campaigns')">Campaigns দেখুন</button>
+        <button class="btn-primary" onclick="resetCreate()">নতুন Campaign</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAMPAIGNS LIST -->
+<div id="pg-campaigns" style="display:none">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+    <div><div class="page-title">All campaigns</div><div class="page-sub">6 campaigns this month</div></div>
+    <button class="btn-primary" onclick="go('create')">➕ New</button>
+  </div>
+  <div class="card">
+    <div style="display:grid;grid-template-columns:30px 2fr 80px 80px 60px 80px 70px;gap:10px;font-size:11px;color:#65676b;font-weight:500;padding-bottom:8px;border-bottom:1px solid #f0f2f5;margin-bottom:6px">
+      <div></div><div>Campaign</div><div>Reach</div><div>Spend</div><div>CTR</div><div>Objective</div><div>Status</div>
+    </div>
+    <div class="camp-row">
+      <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+      <div><div style="font-size:13px;font-weight:500">Men's Leather Wallet</div><div style="font-size:10px;color:#65676b">৳500/day · Dhaka, Chattogram</div></div>
+      <div style="font-size:12px">12,400</div><div style="font-size:12px">৳3,500</div><div style="font-size:12px">3.2%</div>
+      <span class="badge badge-blue" style="font-size:10px">Sales</span>
+      <span class="badge badge-green">Active</span>
+    </div>
+    <div class="camp-row">
+      <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+      <div><div style="font-size:13px;font-weight:500">Wireless Earbuds Pro</div><div style="font-size:10px;color:#65676b">৳1,000/day · All BD</div></div>
+      <div style="font-size:12px">35,830</div><div style="font-size:12px">৳7,000</div><div style="font-size:12px">4.5%</div>
+      <span class="badge badge-blue" style="font-size:10px">Traffic</span>
+      <span class="badge badge-green">Active</span>
+    </div>
+    <div class="camp-row">
+      <div class="toggle-sw" onclick="this.classList.toggle('on')"></div>
+      <div><div style="font-size:13px;font-weight:500">Jamdani Saree</div><div style="font-size:10px;color:#65676b">৳300/day · Dhaka, Sylhet</div></div>
+      <div style="font-size:12px">0</div><div style="font-size:12px">৳0</div><div style="font-size:12px">—</div>
+      <span class="badge badge-blue" style="font-size:10px">Awareness</span>
+      <span class="badge badge-amber">Paused</span>
+    </div>
+    <div class="camp-row">
+      <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+      <div><div style="font-size:13px;font-weight:500">Handmade Panjabi</div><div style="font-size:10px;color:#65676b">৳800/day · All BD</div></div>
+      <div style="font-size:12px">28,100</div><div style="font-size:12px">৳5,600</div><div style="font-size:12px">2.9%</div>
+      <span class="badge badge-blue" style="font-size:10px">Sales</span>
+      <span class="badge badge-green">Active</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONNECT FACEBOOK -->
+<div id="pg-connect" style="display:none">
+  <div class="page-title">Connect Facebook</div>
+  <div class="page-sub">আপনার Facebook Ad Account connect করুন</div>
+  <div class="card" style="max-width:460px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem">
+      <div style="width:46px;height:46px;border-radius:12px;background:#1877F2;display:flex;align-items:center;justify-content:center;font-size:22px">f</div>
+      <div><div style="font-size:14px;font-weight:600;color:#1c1e21">Facebook Ads Account</div><div style="font-size:12px;color:#65676b">Campaign automatically create করতে connect করুন</div></div>
+    </div>
+    <div id="fb-before">
+      <div style="font-size:12px;color:#65676b;margin-bottom:1rem;line-height:1.8">Connect করলে আপনার Facebook Ad Account-এ automatically campaign তৈরি হবে। আমরা শুধু campaign create করব।</div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:11px;color:#65676b;margin-bottom:6px;font-weight:500">Required permissions:</div>
+        <div style="font-size:12px;line-height:2">
+          <div>✅ ads_management — Campaign তৈরি করতে</div>
+          <div>✅ ads_read — Performance দেখতে</div>
+          <div>✅ pages_read_engagement — Page connect করতে</div>
+          <div>✅ pages_show_list — Page list দেখতে</div>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:11px" onclick="fbConnect()">f Facebook দিয়ে Connect করুন</button>
+    </div>
+    <div id="fb-after" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px;background:#d3f9d8;border-radius:8px;margin-bottom:1rem">
+        <span style="font-size:20px">✅</span>
+        <div><div style="font-size:13px;font-weight:600;color:#1a7f37">Connected successfully!</div><div style="font-size:11px;color:#2d8a4e">Rafiqul Islam · act_1234567890</div></div>
+      </div>
+      <div style="font-size:12px;color:#65676b;margin-bottom:8px;font-weight:500">Connected pages:</div>
+      <div style="border:1px solid #e4e6ea;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px">
+        <div style="width:30px;height:30px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">S</div>
+        <div style="font-size:13px;font-weight:500;flex:1">ShopBD Official</div>
+        <span class="badge badge-green">Selected</span>
+      </div>
+      <div style="margin-top:12px">
+        <div style="font-size:12px;color:#65676b;margin-bottom:6px;font-weight:500">Ad accounts:</div>
+        <div style="border:1px solid #e4e6ea;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:13px;font-weight:500;flex:1">act_1234567890</div>
+          <div style="font-size:11px;color:#65676b">BDT · Bangladesh</div>
+          <span class="badge badge-green">Active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BILLING -->
+<div id="pg-billing" style="display:none">
+  <div class="page-title">Subscription plans</div>
+  <div class="page-sub">আপনার প্রয়োজন অনুযায়ী plan বেছে নিন</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin-bottom:1rem">
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">Basic</div>
+      <div style="font-size:22px;font-weight:700;color:#1c1e21">৳499<span style="font-size:12px;font-weight:400;color:#65676b">/মাস</span></div>
+      <div style="font-size:11px;color:#65676b;margin-bottom:14px">৫ campaign/মাস</div>
+      <div style="font-size:12px;line-height:2.2;margin-bottom:14px">
+        <div>✅ AI ad copy</div><div>✅ Basic targeting</div><div style="color:#bcc0c4">❌ AI image generation</div><div style="color:#bcc0c4">❌ Multi-account</div>
+      </div>
+      <button class="btn-secondary" style="width:100%">Select plan</button>
+    </div>
+    <div class="card" style="border:2px solid #1877F2;position:relative">
+      <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#1877F2;color:#fff;font-size:10px;padding:3px 12px;border-radius:20px;font-weight:500;white-space:nowrap">Most popular</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">Pro</div>
+      <div style="font-size:22px;font-weight:700;color:#1877F2">৳1,499<span style="font-size:12px;font-weight:400;color:#65676b">/মাস</span></div>
+      <div style="font-size:11px;color:#65676b;margin-bottom:14px">২০ campaign/মাস</div>
+      <div style="font-size:12px;line-height:2.2;margin-bottom:14px">
+        <div>✅ AI ad copy</div><div>✅ AI image generation</div><div>✅ Smart targeting</div><div>✅ Performance analytics</div>
+      </div>
+      <button class="btn-primary" style="width:100%">Current plan ✓</button>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">Agency</div>
+      <div style="font-size:22px;font-weight:700;color:#1c1e21">৳3,999<span style="font-size:12px;font-weight:400;color:#65676b">/মাস</span></div>
+      <div style="font-size:11px;color:#65676b;margin-bottom:14px">Unlimited campaigns</div>
+      <div style="font-size:12px;line-height:2.2;margin-bottom:14px">
+        <div>✅ সব Pro features</div><div>✅ Multi-account</div><div>✅ White-label</div><div>✅ Priority support</div>
+      </div>
+      <button class="btn-secondary" style="width:100%">Upgrade</button>
+    </div>
+  </div>
+  <div class="card" style="max-width:680px;background:#fffbeb;border-color:#fde68a">
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px">💳 Payment options</div>
+    <div style="font-size:12px;line-height:2;color:#65676b">
+      <div>✅ bKash — 01XXXXXXXXXX তে payment করুন</div>
+      <div>✅ Nagad — merchant নম্বরে payment</div>
+      <div>✅ SSLCommerz — card / internet banking</div>
+      <div>✅ Rocket — DBBL mobile banking</div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="pg-settings" style="display:none">
+  <div class="page-title">Settings</div>
+  <div class="page-sub">Account ও platform settings</div>
+  <div class="two-col" style="max-width:680px">
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px">Account info</div>
+      <div class="input-group"><label>Agency name</label><input value="Octal Agency"></div>
+      <div class="input-group"><label>Email</label><input type="email" value="hello@octalagency.com"></div>
+      <div class="input-group"><label>Phone</label><input value="+880 1X XXXX XXXX"></div>
+      <button class="btn-primary">Save changes</button>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px">API Keys</div>
+      <div class="input-group"><label>OpenAI API Key (Image generation)</label><input type="password" placeholder="sk-..."></div>
+      <div class="input-group"><label>Anthropic API Key (AI targeting)</label><input type="password" placeholder="sk-ant-..."></div>
+      <div class="input-group"><label>Facebook App ID</label><input placeholder="1234567890"></div>
+      <button class="btn-primary">Save keys</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+</body>
+
+<script>
+let curObj = 'OUTCOME_AWARENESS';
+let curBudget = 300;
+
+function go(page) {
+  ['dashboard','create','campaigns','connect','billing','settings'].forEach(p => {
+    document.getElementById('pg-'+p).style.display = p===page?'block':'none';
+    const n = document.getElementById('nav-'+p);
+    if(n) n.classList.toggle('active', p===page);
+  });
+  if(page==='create') resetCreate();
+}
+
+function goCS(s) {
+  for(let i=0;i<5;i++){
+    document.getElementById('cs'+i).style.display = i===s?'block':'none';
+    const si = document.getElementById('si'+i);
+    si.classList.remove('active','done');
+    if(i<s) si.classList.add('done');
+    else if(i===s) si.classList.add('active');
+  }
+}
+
+function selObj(el, val) {
+  document.querySelectorAll('.obj-row').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  curObj = val;
+}
+
+function pickBudget(el, val) {
+  document.querySelectorAll('.chip').forEach(e=>{e.classList.remove('sel')});
+  el.classList.add('sel');
+  document.getElementById('i-budget').value = val;
+  curBudget = val;
+  calcBudget();
+}
+
+function calcBudget() {
+  const v = parseInt(document.getElementById('i-budget').value)||300;
+  curBudget = v;
+  const reach = Math.round(v * 30);
+  const reachMax = Math.round(v * 60);
+  document.getElementById('budget-info').textContent =
+    `Monthly estimate: ৳${(v*30).toLocaleString()} · Approx. ${reach.toLocaleString()}–${reachMax.toLocaleString()} reach/day`;
+}
+
+const aiLogs = [
+  'Product page scraping হচ্ছে...',
+  'Product name ও description বের হলো...',
+  'Claude AI targeting analyze করছে...',
+  'DALL-E 3 ad image তৈরি করছে...',
+  'Ad copy লেখা হচ্ছে...',
+  'Targeting finalize হচ্ছে...',
+  'Preview ready!'
+];
+
+async function startPreview() {
+  goCS(3);
+  document.getElementById('loading-box').style.display='block';
+  document.getElementById('preview-box').style.display='none';
+  const bar = document.getElementById('pbar');
+  const logBox = document.getElementById('log-box');
+  logBox.innerHTML='';
+
+  for(let i=0;i<aiLogs.length;i++){
+    await sleep(550);
+    bar.style.width = Math.round((i+1)/aiLogs.length*100)+'%';
+    const d = document.createElement('div');
+    d.className='log-line';
+    d.innerHTML='✅ '+aiLogs[i];
+    logBox.appendChild(d);
+  }
+  await sleep(300);
+  document.getElementById('loading-box').style.display='none';
+  document.getElementById('preview-box').style.display='block';
+
+  const url = document.getElementById('i-url').value || 'yourshop.com/product';
+  const domain = url.replace(/https?:\/\//,'').split('/')[0] || 'yourshop.com';
+  const objMap = {OUTCOME_AWARENESS:'Awareness',OUTCOME_TRAFFIC:'Traffic',OUTCOME_ENGAGEMENT:'Engagement',OUTCOME_LEADS:'Leads',OUTCOME_APP_PROMOTION:'App promotion',OUTCOME_SALES:'Sales'};
+
+  document.getElementById('p-url').textContent = domain;
+  document.getElementById('p-head').textContent = 'Special offer — আজই অর্ডার করুন!';
+  document.getElementById('p-body').textContent = 'হাতে তৈরি premium product। Free delivery সারা বাংলাদেশে। Limited stock!';
+  document.getElementById('p-cta').textContent = 'Shop Now';
+  document.getElementById('p-age').textContent = '22–45';
+  document.getElementById('p-loc').textContent = 'Dhaka, Chattogram, Sylhet';
+  document.getElementById('p-reach').textContent = `${(curBudget*30).toLocaleString()}–${(curBudget*60).toLocaleString()}/day`;
+  document.getElementById('p-obj').textContent = objMap[curObj]||'Sales';
+  document.getElementById('p-bud').textContent = '৳'+curBudget.toLocaleString();
+  document.getElementById('p-tags').innerHTML = ['Online Shopping','Fashion','Gift Ideas','Lifestyle','Eid Shopping'].map(t=>`<span class="tag">${t}</span>`).join('');
+}
+
+const launchLogs = [
+  'Image Facebook-এ upload হচ্ছে...',
+  'Campaign তৈরি হচ্ছে...',
+  'Ad Set ও targeting set হচ্ছে...',
+  'Ad Creative তৈরি হচ্ছে...',
+  'Final Ad create হচ্ছে...',
+  'Done!'
+];
+
+async function launchCampaign() {
+  document.getElementById('launch-btn').disabled=true;
+  document.getElementById('launch-btn').textContent='Launching...';
+  document.getElementById('loading-box').style.display='block';
+  document.getElementById('pbar').style.width='0%';
+  document.getElementById('log-box').innerHTML='';
+
+  for(let i=0;i<launchLogs.length;i++){
+    await sleep(650);
+    document.getElementById('pbar').style.width=Math.round((i+1)/launchLogs.length*100)+'%';
+    const d=document.createElement('div');
+    d.className='log-line';
+    d.innerHTML='✅ '+launchLogs[i];
+    document.getElementById('log-box').appendChild(d);
+  }
+  await sleep(400);
+  goCS(4);
+  const cid = 'act_'+rnd(9);
+  const asid = '23'+rnd(16);
+  const adid = '23'+rnd(16);
+  document.getElementById('result-ids').innerHTML=
+    `Campaign ID: ${cid}\nAd Set ID:   ${asid}\nAd ID:       ${adid}\n\nStatus: PAUSED\n→ Facebook Ads Manager-এ গিয়ে ACTIVE করুন`;
+}
+
+function resetCreate(){
+  goCS(0);
+  document.getElementById('launch-btn').disabled=false;
+  document.getElementById('launch-btn').textContent='🚀 Launch Campaign →';
+}
+
+function fbConnect(){
+  document.getElementById('fb-before').style.display='none';
+  document.getElementById('fb-after').style.display='block';
+}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+function rnd(len){return Math.floor(Math.random()*Math.pow(10,len)).toString().padStart(len,'1')}
+</script>
+</html>
