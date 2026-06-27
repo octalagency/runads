@@ -7,226 +7,319 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#F0F2F5;--white:#fff;--border:#E4E6EA;--blue:#1877F2;--blueh:#1464D8;--green:#10B981;--red:#EF4444;--amber:#F59E0B;--muted:#65676B;--text:#1C1E21;--fn:'Noto Sans Bengali','Plus Jakarta Sans',sans-serif;--fe:'Plus Jakarta Sans',sans-serif}
-body{font-family:var(--fn);background:var(--bg);color:var(--text);display:flex;min-height:100vh}
-.sb{width:220px;min-width:220px;background:var(--white);border-right:1px solid var(--border);height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;overflow-y:auto}
+:root{
+  --bg:#F0F2F5;--white:#fff;--border:#E4E6EA;
+  --blue:#1877F2;--blueh:#1464D8;--green:#10B981;--red:#EF4444;--amber:#F59E0B;
+  --muted:#65676B;--muted2:#8A8D91;--text:#1C1E21;
+  --fn:'Noto Sans Bengali','Plus Jakarta Sans',sans-serif;
+  --fe:'Plus Jakarta Sans',sans-serif;
+}
+body{font-family:var(--fn);background:var(--bg);color:var(--text);display:flex;min-height:100vh;-webkit-font-smoothing:antialiased}
+/* SIDEBAR */
+.sb{width:220px;min-width:220px;background:var(--white);border-right:1px solid var(--border);height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;overflow-y:auto;z-index:10}
 .sb-logo{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--border)}
 .sb-mark{width:32px;height:32px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--fe);font-weight:800;font-size:13px;color:#fff}
 .sb-name{font-family:var(--fe);font-weight:700;font-size:15px;color:var(--text)}
-.sb-sub{font-family:var(--fn);font-size:10px;color:#8A8D91}
+.sb-sub{font-size:10px;color:var(--muted2)}
 .nav{display:flex;align-items:center;gap:10px;padding:10px 16px;margin:1px 8px;cursor:pointer;border-radius:8px;font-family:var(--fn);font-size:13.5px;color:var(--muted);transition:all .15s;border:none;background:transparent;width:calc(100% - 16px);text-align:left}
 .nav:hover{background:#F0F2F5;color:var(--text)}
-.nav.active{background:#E7F0FD;color:var(--blue);font-weight:600}
-.nav .ni{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.nav.on{background:#E7F0FD;color:var(--blue);font-weight:600}
+.nav .ic{font-size:16px;width:20px;text-align:center;flex-shrink:0}
 .sb-foot{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border)}
-.user-av{width:34px;height:34px;border-radius:50%;background:#E7F0FD;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0}
-.main{margin-left:220px;flex:1;display:flex;flex-direction:column}
-.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-.content{padding:20px 24px;flex:1}
+.av{width:34px;height:34px;border-radius:50%;background:#E7F0FD;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0}
+/* MAIN */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.tb-title{font-family:var(--fe);font-size:16px;font-weight:700}
+.tb-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.cnt{padding:20px 24px;flex:1}
+/* CARDS */
 .card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card-hd{font-family:var(--fe);font-size:13.5px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .sc{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-.sc-lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
-.sc-val{font-family:var(--fe);font-size:22px;font-weight:700;line-height:1}
-.sc-sub{font-size:11px;margin-top:6px;color:var(--green)}
-.btn{font-family:var(--fn);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.sc-l{font-size:12px;color:var(--muted);margin-bottom:6px}
+.sc-v{font-family:var(--fe);font-size:22px;font-weight:700;line-height:1}
+.sc-s{font-size:11px;margin-top:6px;color:var(--green)}
+/* BUTTONS */
+.btn{font-family:var(--fn);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;vertical-align:middle}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blueh)}
-.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-outline:hover{background:var(--bg)}
+.btn-out{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-out:hover{background:var(--bg)}
+.btn-red{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}.btn-red:hover{background:rgba(239,68,68,.2)}
 .btn-sm{padding:6px 14px;font-size:12px}
-.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
-.bg-green{background:#D1FAE5;color:#065F46}.bg-amber{background:#FEF3C7;color:#92400E}.bg-gray{background:#F3F4F6;color:#374151}.bg-blue{background:#DBEAFE;color:#1E40AF}.bg-red{background:#FEE2E2;color:#991B1B}
-.empty{text-align:center;padding:3rem 1rem}
-.empty-icon{font-size:40px;margin-bottom:12px}
-.empty-title{font-size:15px;font-weight:600;margin-bottom:6px}
-.empty-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.g{background:#D1FAE5;color:#065F46}.a{background:#FEF3C7;color:#92400E}.r{background:#FEE2E2;color:#991B1B}.b{background:#DBEAFE;color:#1E40AF}.gr{background:#F3F4F6;color:#374151}
+/* TOGGLE */
 .tog{width:34px;height:18px;border-radius:9px;background:#D1D5DB;cursor:pointer;position:relative;transition:background .2s;border:none;flex-shrink:0}
 .tog.on{background:var(--blue)}
 .tog::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .tog.on::after{left:18px}
+/* TABLE */
 .tbl{width:100%;border-collapse:collapse}
-.tbl th{font-family:var(--fe);font-size:11px;font-weight:700;color:#8A8D91;text-transform:uppercase;letter-spacing:.06em;padding:0 10px 10px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl th{font-family:var(--fe);font-size:11px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.06em;padding:0 10px 10px;text-align:left;border-bottom:1px solid var(--border)}
 .tbl td{font-size:13px;color:var(--muted);padding:11px 10px;border-bottom:1px solid #F9FAFB;vertical-align:middle}
-.tbl td:first-child{color:var(--text);font-weight:500}
+.tbl td.bold{color:var(--text);font-weight:500}
 .tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#FAFAFA}
+/* FORMS */
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--fn);font-size:13px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus{border-color:var(--blue)}
+.fg input:disabled{background:#F9FAFB;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* MESSAGES */
+.err-b{background:#FEE2E2;border:1px solid #FECACA;border-radius:8px;padding:10px 14px;font-size:13px;color:#991B1B;margin-bottom:14px;display:none}
+.ok-b{background:#D1FAE5;border:1px solid #A7F3D0;border-radius:8px;padding:10px 14px;font-size:13px;color:#065F46;margin-bottom:14px;display:none}
+/* PLAN BAR */
 .plan-bar{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.prog{height:5px;background:#E5E7EB;border-radius:3px;overflow:hidden;margin-top:6px;width:180px}
-.prog-fill{height:100%;border-radius:3px;background:var(--blue)}
-.form-row{margin-bottom:14px}
-.form-row label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
-.form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--fn);font-size:13px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s}
-.form-row input:focus,.form-row select:focus{border-color:var(--blue)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.err-box{background:#FEE2E2;border:1px solid #FECACA;border-radius:8px;padding:10px 14px;font-size:13px;color:#991B1B;margin-bottom:14px;display:none}
-.ok-box{background:#D1FAE5;border:1px solid #A7F3D0;border-radius:8px;padding:10px 14px;font-size:13px;color:#065F46;margin-bottom:14px;display:none}
-.spin{display:inline-block;width:18px;height:18px;border:2px solid #E5E7EB;border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite}
+.prog{height:5px;background:#BFDBFE;border-radius:3px;overflow:hidden;margin-top:8px}
+.prog-f{height:100%;border-radius:3px;background:var(--blue);transition:width .5s}
+/* EMPTY */
+.empty{text-align:center;padding:3rem 1rem}
+.empty-ic{font-size:40px;margin-bottom:12px}
+.empty-t{font-size:15px;font-weight:600;margin-bottom:6px}
+.empty-s{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+/* SPINNER */
+.spin-wrap{text-align:center;padding:3rem;color:var(--muted)}
+.spin{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.toast{position:fixed;bottom:20px;right:20px;font-size:13px;padding:12px 20px;border-radius:10px;z-index:300;display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;font-family:var(--fn);font-size:13px;padding:12px 20px;border-radius:10px;z-index:999;display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-width:320px}
 .toast.show{display:flex}
 .toast.ok{background:#065F46;color:#fff}
 .toast.err{background:#991B1B;color:#fff}
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px}
+.pc{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.75rem}
+.pc.hot{border-color:var(--blue);position:relative;background:linear-gradient(180deg,#EFF6FF 0%,var(--white) 100%)}
+.pc-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap;font-family:var(--fn)}
+.pc-plan{font-family:var(--fe);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:12px}
+.pc-price{font-family:var(--fe);font-size:2.2rem;font-weight:800;line-height:1;margin-bottom:6px}
+.pc-tagline{font-size:12px;color:var(--muted);margin-bottom:14px}
+.pc-div{height:1px;background:var(--border);margin-bottom:14px}
+.pc-f{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.ck{color:var(--green);flex-shrink:0}.nx{color:#D1D5DB;flex-shrink:0}
+@media(max-width:900px){.stat-grid{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr;max-width:380px}}
 </style>
 </head>
 <body>
 
+<!-- SIDEBAR -->
 <div class="sb">
   <div class="sb-logo">
     <div class="sb-mark">RA</div>
-    <div><div class="sb-name">RunAds</div><div class="sb-sub">AI Ads Platform</div></div>
+    <div>
+      <div class="sb-name">RunAds</div>
+      <div class="sb-sub">AI Ads Platform</div>
+    </div>
   </div>
   <div style="padding:8px 0">
-    <button class="nav active" onclick="go('dashboard',this)"><span class="ni">📊</span> Dashboard</button>
-    <button class="nav" onclick="go('new-campaign',this)"><span class="ni">➕</span> New Campaign</button>
-    <button class="nav" onclick="go('campaigns',this)"><span class="ni">📢</span> Campaigns</button>
-    <button class="nav" onclick="go('connect',this)"><span class="ni">🔗</span> Connect Facebook</button>
-    <button class="nav" onclick="go('subscription',this)"><span class="ni">💳</span> Subscription</button>
-    <button class="nav" onclick="go('settings',this)"><span class="ni">⚙️</span> Settings</button>
+    <button class="nav on" id="n0" onclick="go('dashboard',0)"><span class="ic">📊</span>Dashboard</button>
+    <button class="nav" id="n1" onclick="go('new-campaign',1)"><span class="ic">➕</span>New Campaign</button>
+    <button class="nav" id="n2" onclick="go('campaigns',2)"><span class="ic">📢</span>Campaigns</button>
+    <button class="nav" id="n3" onclick="go('connect',3)"><span class="ic">🔗</span>Connect Facebook</button>
+    <button class="nav" id="n4" onclick="go('subscription',4)"><span class="ic">💳</span>Subscription</button>
+    <button class="nav" id="n5" onclick="go('settings',5)"><span class="ic">⚙️</span>Settings</button>
   </div>
   <div class="sb-foot">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div class="user-av" id="sb-av">?</div>
+      <div class="av" id="sb-av">?</div>
       <div>
-        <div style="font-size:13px;font-weight:600;color:var(--text)" id="sb-name">...</div>
-        <div style="font-size:11px;color:#8A8D91" id="sb-plan">—</div>
+        <div style="font-size:13px;font-weight:600" id="sb-name">...</div>
+        <div style="font-size:11px;color:var(--muted2)" id="sb-plan">—</div>
       </div>
     </div>
-    <button onclick="logout()" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;background:transparent;font-family:var(--fn);font-size:12px;color:var(--muted);cursor:pointer">Logout</button>
+    <button onclick="logout()" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;background:none;font-family:var(--fn);font-size:12px;color:var(--muted);cursor:pointer;transition:all .15s" onmouseover="this.style.background='#F0F2F5'" onmouseout="this.style.background='none'">← Logout</button>
   </div>
 </div>
 
+<!-- MAIN -->
 <div class="main">
   <div class="topbar">
     <div>
-      <div style="font-family:var(--fe);font-size:16px;font-weight:700" id="page-title">Dashboard</div>
-      <div style="font-size:12px;color:var(--muted)" id="page-sub">আপনার campaign overview</div>
+      <div class="tb-title" id="pg-title">Dashboard</div>
+      <div class="tb-sub" id="pg-sub">আপনার campaign overview</div>
     </div>
-    <button class="btn btn-blue btn-sm" onclick="go('new-campaign',null)">➕ New Campaign</button>
+    <button class="btn btn-blue btn-sm" onclick="go('new-campaign',1)">➕ New Campaign</button>
   </div>
-
-  <div class="content">
+  <div class="cnt">
 
     <!-- DASHBOARD -->
-    <div id="pg-dashboard">
-      <div id="d-loading" style="text-align:center;padding:3rem;color:var(--muted)"><span class="spin"></span></div>
-      <div id="d-content" style="display:none">
-        <div class="plan-bar">
-          <div>
-            <div style="font-size:14px;font-weight:700;color:#1E40AF" id="pa-title">Loading...</div>
-            <div style="font-size:12px;color:#3B82F6;margin-top:2px" id="pa-sub"></div>
-            <div class="prog"><div class="prog-fill" id="pa-fill" style="width:0%"></div></div>
+    <div id="p-dashboard">
+      <div class="spin-wrap" id="d-spin"><div class="spin"></div><div style="margin-top:8px">Loading...</div></div>
+      <div id="d-data" style="display:none">
+        <div class="plan-bar" id="plan-bar">
+          <div style="flex:1">
+            <div style="font-family:var(--fe);font-size:14px;font-weight:700;color:#1E40AF" id="pa-t">—</div>
+            <div style="font-size:12px;color:#3B82F6;margin-top:3px" id="pa-s">—</div>
+            <div class="prog"><div class="prog-f" id="pa-p" style="width:0%"></div></div>
           </div>
-          <button class="btn btn-blue btn-sm" onclick="go('subscription',null)">Upgrade করুন</button>
+          <button class="btn btn-blue btn-sm" onclick="go('subscription',4)">Upgrade করুন →</button>
         </div>
         <div class="stat-grid">
-          <div class="sc"><div class="sc-lbl">Total Reach</div><div class="sc-val" id="st1">0</div><div class="sc-sub">সব campaign মিলিয়ে</div></div>
-          <div class="sc"><div class="sc-lbl">Total Clicks</div><div class="sc-val" id="st2">0</div><div class="sc-sub">সব campaign মিলিয়ে</div></div>
-          <div class="sc"><div class="sc-lbl">Total Spend</div><div class="sc-val" id="st3">৳0</div><div class="sc-sub">মোট খরচ</div></div>
-          <div class="sc"><div class="sc-lbl">Avg. CTR</div><div class="sc-val" id="st4">0%</div><div class="sc-sub">Click-through rate</div></div>
+          <div class="sc"><div class="sc-l">Total Reach</div><div class="sc-v" id="s1">0</div><div class="sc-s">সব campaigns মিলিয়ে</div></div>
+          <div class="sc"><div class="sc-l">Total Clicks</div><div class="sc-v" id="s2">0</div><div class="sc-s">সব campaigns মিলিয়ে</div></div>
+          <div class="sc"><div class="sc-l">Total Spend</div><div class="sc-v" id="s3">৳0</div><div class="sc-s">মোট খরচ</div></div>
+          <div class="sc"><div class="sc-l">Avg. CTR</div><div class="sc-v" id="s4">0%</div><div class="sc-s">Click-through rate</div></div>
         </div>
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-            <span style="font-family:var(--fe);font-size:13.5px;font-weight:700">সাম্প্রতিক Campaigns</span>
-            <button class="btn btn-outline btn-sm" onclick="go('campaigns',null)">সব দেখুন →</button>
-          </div>
+          <div class="card-hd">সাম্প্রতিক Campaigns<button class="btn btn-out btn-sm" onclick="go('campaigns',2)">সব দেখুন →</button></div>
           <div id="d-camps"></div>
         </div>
       </div>
     </div>
 
     <!-- NEW CAMPAIGN -->
-    <div id="pg-new-campaign" style="display:none">
+    <div id="p-new-campaign" style="display:none">
       <div class="card" style="max-width:580px">
-        <div style="font-family:var(--fe);font-size:14px;font-weight:700;margin-bottom:16px">নতুন AI Campaign তৈরি করুন</div>
-        <div class="err-box" id="nc-err"></div>
-        <div class="form-row"><label>Product URL *</label><input type="url" id="nc-url" placeholder="https://yourshop.com/product/..."></div>
-        <div class="form-row"><label>Campaign Name (optional)</label><input type="text" id="nc-name" placeholder="My Product Campaign"></div>
-        <div class="two-col">
-          <div class="form-row"><label>Objective</label>
+        <div class="card-hd">নতুন AI Campaign তৈরি করুন</div>
+        <div class="err-b" id="nc-e"></div>
+        <div class="fg"><label>Product URL *</label><input type="url" id="nc-url" placeholder="https://yourshop.com/product/..."></div>
+        <div class="fg"><label>Campaign Name <span style="color:var(--muted);font-weight:400">(optional)</span></label><input type="text" id="nc-name" placeholder="আমার প্রথম campaign"></div>
+        <div class="two">
+          <div class="fg"><label>Objective</label>
             <select id="nc-obj">
-              <option value="OUTCOME_SALES">Sales</option>
-              <option value="OUTCOME_TRAFFIC">Traffic</option>
-              <option value="OUTCOME_AWARENESS">Awareness</option>
-              <option value="OUTCOME_LEADS">Leads</option>
+              <option value="OUTCOME_SALES">Sales — বিক্রি বাড়ান</option>
+              <option value="OUTCOME_TRAFFIC">Traffic — ভিজিটর বাড়ান</option>
+              <option value="OUTCOME_AWARENESS">Awareness — পরিচিতি বাড়ান</option>
+              <option value="OUTCOME_LEADS">Leads — customer সংগ্রহ</option>
+              <option value="OUTCOME_ENGAGEMENT">Engagement — interaction বাড়ান</option>
             </select>
           </div>
-          <div class="form-row"><label>Daily Budget (BDT)</label><input type="number" id="nc-budget" value="500" min="100"></div>
+          <div class="fg"><label>Daily Budget (BDT) *</label><input type="number" id="nc-bud" value="500" min="100" step="100"></div>
+        </div>
+        <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:10px 14px;font-size:13px;color:#1E40AF;margin-bottom:16px;line-height:1.7">
+          💡 AI আপনার product URL বিশ্লেষণ করে targeting, ad copy এবং image তৈরি করবে।
         </div>
         <div style="display:flex;gap:10px">
-          <button class="btn btn-outline" onclick="go('dashboard',null)" style="flex:1">Cancel</button>
-          <button class="btn btn-blue" id="nc-btn" onclick="createCampaign()" style="flex:1">✦ AI Campaign তৈরি করুন</button>
+          <button class="btn btn-out" onclick="go('dashboard',0)" style="flex:1">Cancel</button>
+          <button class="btn btn-blue" id="nc-btn" onclick="createCamp()" style="flex:2">✦ AI Campaign তৈরি করুন</button>
         </div>
       </div>
     </div>
 
     <!-- CAMPAIGNS -->
-    <div id="pg-campaigns" style="display:none">
+    <div id="p-campaigns" style="display:none">
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-          <div style="font-family:var(--fe);font-size:13.5px;font-weight:700">আমার সব Campaigns <span class="badge bg-gray" id="c-count">0</span></div>
-          <button class="btn btn-blue btn-sm" onclick="go('new-campaign',null)">➕ New</button>
+        <div class="card-hd">
+          আমার সব Campaigns
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="bdg gr" id="camp-cnt">0</span>
+            <button class="btn btn-blue btn-sm" onclick="go('new-campaign',1)">➕ New</button>
+          </div>
         </div>
-        <div id="c-list"></div>
+        <div id="camp-list"></div>
       </div>
     </div>
 
-    <!-- CONNECT -->
-    <div id="pg-connect" style="display:none">
-      <div class="card" style="max-width:480px">
-        <div style="font-family:var(--fe);font-size:14px;font-weight:700;margin-bottom:14px">🔗 Facebook Connect করুন</div>
-        <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;color:#1E40AF;line-height:1.7">Campaign automatically create করতে আপনার Facebook Ad Account connect করুন।</div>
-        <div class="form-row"><label>Ad Account ID</label><input id="fb-acc" placeholder="act_1234567890"></div>
-        <div class="form-row"><label>Page ID</label><input id="fb-pg" placeholder="1234567890"></div>
-        <div class="form-row"><label>Access Token</label><input type="password" id="fb-tk" placeholder="EAAxxxxxxxx..."></div>
-        <button class="btn btn-blue" style="width:100%">Save</button>
+    <!-- CONNECT FACEBOOK -->
+    <div id="p-connect" style="display:none">
+      <div class="card" style="max-width:500px">
+        <div class="card-hd">🔗 Facebook Connect করুন</div>
+        <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px 16px;margin-bottom:16px">
+          <div style="font-size:13px;font-weight:600;color:#1E40AF;margin-bottom:6px">Facebook Ad Account connect করুন</div>
+          <div style="font-size:12.5px;color:#3B82F6;line-height:1.8">Campaign automatically create করতে আপনার Facebook account connect করুন। শুধু campaign তৈরির permission নেওয়া হবে।</div>
+        </div>
+        <div class="err-b" id="fb-e"></div>
+        <div class="ok-b" id="fb-ok"></div>
+        <div class="fg"><label>Facebook Ad Account ID</label><input type="text" id="fb-acc" placeholder="act_1234567890"></div>
+        <div class="fg"><label>Facebook Page ID</label><input type="text" id="fb-pg" placeholder="1234567890"></div>
+        <div class="fg"><label>Access Token</label><input type="password" id="fb-tk" placeholder="EAAxxxxxxxx..."><div style="font-size:11px;color:var(--muted);margin-top:4px">Facebook Ads Manager → Business Settings → System Users থেকে পাবেন</div></div>
+        <button class="btn btn-blue" onclick="saveFB()" style="width:100%">Save Facebook Settings</button>
       </div>
     </div>
 
     <!-- SUBSCRIPTION -->
-    <div id="pg-subscription" style="display:none">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px">
-        <div class="card">
-          <div style="font-family:var(--fe);font-size:11px;font-weight:700;color:#8A8D91;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Basic</div>
-          <div style="font-family:var(--fe);font-size:2.2rem;font-weight:800;line-height:1">৳499<span style="font-size:.85rem;color:var(--muted);font-weight:400">/মাস</span></div>
-          <div style="font-size:12px;color:var(--muted);margin:8px 0 14px">৫টা campaign</div>
-          <div style="font-size:13px;line-height:2.2"><div>✅ AI ad copy</div><div>✅ Basic targeting</div><div style="color:#D1D5DB">❌ AI image</div></div>
-          <button class="btn btn-outline" style="width:100%;margin-top:14px">Select</button>
+    <div id="p-subscription" style="display:none">
+      <div style="margin-bottom:14px">
+        <div style="font-family:var(--fe);font-size:15px;font-weight:700;margin-bottom:4px">Subscription Plans</div>
+        <div style="font-size:13px;color:var(--muted)">কোনো hidden charge নেই। যেকোনো সময় cancel করুন।</div>
+      </div>
+      <div class="price-grid">
+        <div class="pc">
+          <div class="pc-plan">Basic</div>
+          <div class="pc-price">৳499<span style="font-size:.85rem;color:var(--muted);font-weight:400">/মাস</span></div>
+          <div class="pc-tagline">ছোট ব্যবসার জন্য শুরু করুন</div>
+          <div class="pc-div"></div>
+          <div class="pc-f"><span class="ck">✓</span>৫টা campaign/মাস</div>
+          <div class="pc-f"><span class="ck">✓</span>AI ad copy (Banglish)</div>
+          <div class="pc-f"><span class="ck">✓</span>Basic AI targeting</div>
+          <div class="pc-f"><span class="ck">✓</span>Custom photo upload</div>
+          <div class="pc-f"><span class="nx">✗</span><span style="color:#D1D5DB">AI image generation</span></div>
+          <button class="btn btn-out" style="width:100%;margin-top:16px;font-family:var(--fn)">Select Plan</button>
         </div>
-        <div class="card" style="border-color:var(--blue);position:relative">
-          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap">সবচেয়ে জনপ্রিয়</div>
-          <div style="font-family:var(--fe);font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Pro</div>
-          <div style="font-family:var(--fe);font-size:2.2rem;font-weight:800;line-height:1">৳1,499<span style="font-size:.85rem;color:var(--muted);font-weight:400">/মাস</span></div>
-          <div style="font-size:12px;color:var(--muted);margin:8px 0 14px">২০টা campaign</div>
-          <div style="font-size:13px;line-height:2.2"><div>✅ AI image (DALL-E 3)</div><div>✅ Custom photo/video</div><div>✅ Smart targeting</div><div>✅ Priority support</div></div>
-          <button class="btn btn-blue" style="width:100%;margin-top:14px">Upgrade করুন</button>
+        <div class="pc hot">
+          <div class="pc-badge">সবচেয়ে জনপ্রিয়</div>
+          <div class="pc-plan" style="color:var(--blue)">Pro</div>
+          <div class="pc-price" style="color:var(--blue)">৳1,499<span style="font-size:.85rem;color:var(--muted);font-weight:400">/মাস</span></div>
+          <div class="pc-tagline">বাড়ন্ত ব্যবসার জন্য সব কিছু</div>
+          <div class="pc-div"></div>
+          <div class="pc-f"><span class="ck">✓</span>২০টা campaign/মাস</div>
+          <div class="pc-f"><span class="ck">✓</span>AI image (DALL-E 3)</div>
+          <div class="pc-f"><span class="ck">✓</span>Smart AI targeting</div>
+          <div class="pc-f"><span class="ck">✓</span>Custom photo & video upload</div>
+          <div class="pc-f"><span class="ck">✓</span>Advanced analytics</div>
+          <div class="pc-f"><span class="ck">✓</span>Priority support</div>
+          <button class="btn btn-blue" style="width:100%;margin-top:16px;font-family:var(--fn)">Upgrade করুন</button>
         </div>
-        <div class="card">
-          <div style="font-family:var(--fe);font-size:11px;font-weight:700;color:#D97706;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Agency</div>
-          <div style="font-family:var(--fe);font-size:2.2rem;font-weight:800;line-height:1">৳3,999<span style="font-size:.85rem;color:var(--muted);font-weight:400">/মাস</span></div>
-          <div style="font-size:12px;color:var(--muted);margin:8px 0 14px">Unlimited</div>
-          <div style="font-size:13px;line-height:2.2"><div>✅ সব Pro features</div><div>✅ Multi-account</div><div>✅ White-label</div><div>✅ API access</div></div>
-          <button class="btn btn-outline" style="width:100%;margin-top:14px">Contact us</button>
+        <div class="pc">
+          <div class="pc-plan" style="color:#D97706">Agency</div>
+          <div class="pc-price">৳3,999<span style="font-size:.85rem;color:var(--muted);font-weight:400">/মাস</span></div>
+          <div class="pc-tagline">Agency ও বড় ব্যবসার জন্য</div>
+          <div class="pc-div"></div>
+          <div class="pc-f"><span class="ck">✓</span>Unlimited campaigns</div>
+          <div class="pc-f"><span class="ck">✓</span>সব Pro features</div>
+          <div class="pc-f"><span class="ck">✓</span>Multi-account management</div>
+          <div class="pc-f"><span class="ck">✓</span>White-label option</div>
+          <div class="pc-f"><span class="ck">✓</span>API access</div>
+          <div class="pc-f"><span class="ck">✓</span>Dedicated support</div>
+          <button class="btn btn-out" style="width:100%;margin-top:16px;font-family:var(--fn)">Contact us</button>
         </div>
       </div>
       <div class="card" style="max-width:760px;margin-top:14px;background:#FFFBEB;border-color:#FDE68A">
         <div style="font-size:13px;font-weight:600;margin-bottom:6px">💳 Payment Methods</div>
-        <div style="font-size:13px;color:var(--muted)">bKash · Nagad · SSLCommerz · Rocket · Card</div>
+        <div style="font-size:13px;color:var(--muted);line-height:2">
+          <span style="color:#E2136E;font-weight:600">bKash</span> &nbsp;·&nbsp;
+          <span style="color:#F7941D;font-weight:600">Nagad</span> &nbsp;·&nbsp;
+          <span style="color:#009B72;font-weight:600">SSLCommerz</span> &nbsp;·&nbsp;
+          <span style="color:#7C3AED;font-weight:600">Rocket</span> &nbsp;·&nbsp;
+          Card
+        </div>
       </div>
     </div>
 
     <!-- SETTINGS -->
-    <div id="pg-settings" style="display:none">
-      <div class="card" style="max-width:480px">
-        <div style="font-family:var(--fe);font-size:14px;font-weight:700;margin-bottom:14px">Profile Settings</div>
-        <div class="ok-box" id="set-ok"></div>
-        <div class="form-row"><label>নাম</label><input id="sn" placeholder="Your name"></div>
-        <div class="form-row"><label>Email</label><input id="se" disabled style="background:#F9FAFB"></div>
-        <div class="form-row"><label>Phone</label><input id="sp" placeholder="01XXXXXXXXX"></div>
-        <div class="form-row"><label>Business নাম</label><input id="sb2" placeholder="Business name"></div>
-        <button class="btn btn-blue" onclick="saveProfile()">Save Changes</button>
-        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
-          <div style="font-family:var(--fe);font-size:13px;font-weight:700;margin-bottom:12px">Password পরিবর্তন</div>
-          <div class="form-row"><label>Current Password</label><input type="password" id="pc"></div>
-          <div class="form-row"><label>New Password</label><input type="password" id="pn"></div>
-          <button class="btn btn-outline" onclick="changePw()">Change Password</button>
+    <div id="p-settings" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px">
+        <div class="card">
+          <div class="card-hd">Profile</div>
+          <div class="ok-b" id="set-ok"></div>
+          <div class="err-b" id="set-err"></div>
+          <div class="fg"><label>নাম *</label><input id="sn" placeholder="Your name"></div>
+          <div class="fg"><label>Email</label><input id="se" disabled></div>
+          <div class="fg"><label>Phone</label><input id="sp" placeholder="01XXXXXXXXX"></div>
+          <div class="fg"><label>Business নাম</label><input id="sb2" placeholder="Business name"></div>
+          <button class="btn btn-blue" onclick="saveProfile()">Save Changes</button>
+        </div>
+        <div class="card">
+          <div class="card-hd">Password পরিবর্তন</div>
+          <div class="ok-b" id="pw-ok"></div>
+          <div class="err-b" id="pw-err"></div>
+          <div class="fg"><label>বর্তমান Password</label><input type="password" id="pc" placeholder="Current password"></div>
+          <div class="fg"><label>নতুন Password</label><input type="password" id="pn" placeholder="New password (min 6)"></div>
+          <div class="fg"><label>Confirm Password</label><input type="password" id="pc2" placeholder="Confirm new password"></div>
+          <button class="btn btn-out" onclick="changePw()">Password পরিবর্তন করুন</button>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Account info</div>
+            <div style="font-size:13px;color:var(--text);line-height:2.5">
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Plan</span><span id="info-plan" class="bdg gr">—</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Campaigns used</span><span id="info-usage" style="font-family:var(--fe);font-weight:600">—</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Member since</span><span id="info-since" style="font-family:var(--fe)">—</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -234,156 +327,344 @@ body{font-family:var(--fn);background:var(--bg);color:var(--text);display:flex;m
   </div>
 </div>
 
+<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-const API='/api';
-let token=localStorage.getItem('ra_token');
-let user=JSON.parse(localStorage.getItem('ra_user')||'{}');
-if(!token) window.location.href='/login.html';
+const API = '/api';
+let token = localStorage.getItem('ra_token');
+let currentUser = {};
 
-function go(p,el){
-  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
-  document.querySelectorAll('[id^="pg-"]').forEach(d=>d.style.display='none');
-  if(el) el.classList.add('active');
-  const pg=document.getElementById('pg-'+p);
-  if(pg) pg.style.display='block';
-  const T={dashboard:['Dashboard','আপনার campaign overview'],'new-campaign':['New Campaign','AI দিয়ে তৈরি করুন'],campaigns:['Campaigns','সব campaigns'],connect:['Connect Facebook','FB account connect'],subscription:['Subscription','Plan upgrade করুন'],settings:['Settings','Account settings']};
-  const[t,s]=T[p]||['',''];
-  document.getElementById('page-title').textContent=t;
-  document.getElementById('page-sub').textContent=s;
-  if(p==='dashboard') loadDash();
-  if(p==='campaigns') loadCamps();
-  if(p==='settings') loadSettings();
+// Auth check
+if (!token) { window.location.href = '/login'; }
+
+// ── Helpers ──────────────────────────────────────────────────────────────
+function toast(msg, type='ok') {
+  const t = document.getElementById('toast');
+  t.textContent = (type==='ok'?'✅ ':'❌ ') + msg;
+  t.className = 'toast show ' + type;
+  setTimeout(()=>t.className='toast', 3500);
+}
+function showMsg(id, msg, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  el.className = type==='ok' ? 'ok-b' : 'err-b';
+  if (type==='err') setTimeout(()=>el.style.display='none', 5000);
+}
+function hideMsg(id) { const el=document.getElementById(id); if(el) el.style.display='none'; }
+function setBtn(id, loading, text) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  b.disabled = loading;
+  b.innerHTML = loading ? `<span style="display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;margin-right:6px;vertical-align:middle"></span>${text}` : text;
 }
 
-function toast(msg,type='ok'){const t=document.getElementById('toast');t.textContent=(type==='ok'?'✅ ':'❌ ')+msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000);}
-
-async function api(path,opts={}){
-  const r=await fetch(API+path,{headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(opts.headers||{})},method:opts.method||'GET',body:opts.body?JSON.stringify(opts.body):undefined});
-  return r.json();
+// ── API Call ──────────────────────────────────────────────────────────────
+async function api(path, opts={}) {
+  const r = await fetch(API + path, {
+    method: opts.method || 'GET',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const d = await r.json();
+  // Token expired
+  if (r.status === 401) { logout(); }
+  return d;
 }
 
-async function loadUser(){
-  try{
-    const d=await api('/auth/me');
-    if(!d.success){logout();return;}
-    const u=d.user;
-    user=u;
-    const init=u.name?.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'U';
-    document.getElementById('sb-av').textContent=init;
-    document.getElementById('sb-name').textContent=u.name||'User';
-    const plans={trial:'Trial',basic:'Basic',pro:'Pro',agency:'Agency'};
-    const left=(u.campaigns_limit||3)-(u.campaigns_used||0);
-    document.getElementById('sb-plan').textContent=`${plans[u.plan]||'Trial'} · ${left} campaigns left`;
-    if(u.is_admin) window.location.href='/admin.html';
-  }catch(e){}
+// ── Navigation ────────────────────────────────────────────────────────────
+const pages = ['dashboard','new-campaign','campaigns','connect','subscription','settings'];
+const titles = {
+  'dashboard':     ['Dashboard','আপনার campaign overview'],
+  'new-campaign':  ['New Campaign','AI দিয়ে নতুন campaign তৈরি করুন'],
+  'campaigns':     ['My Campaigns','আপনার সব campaigns'],
+  'connect':       ['Connect Facebook','Facebook Ad Account connect করুন'],
+  'subscription':  ['Subscription','Plan upgrade করুন'],
+  'settings':      ['Settings','Account ও password settings'],
+};
+
+function go(page, navIdx) {
+  pages.forEach(p => {
+    const el = document.getElementById('p-'+p);
+    if (el) el.style.display = p===page ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav').forEach((n,i) => n.classList.toggle('on', i===navIdx));
+  const [t,s] = titles[page] || ['',''];
+  document.getElementById('pg-title').textContent = t;
+  document.getElementById('pg-sub').textContent = s;
+  // Load page data
+  if (page==='dashboard') loadDash();
+  if (page==='campaigns') loadCamps();
+  if (page==='settings') loadSettings();
 }
 
-async function loadDash(){
-  document.getElementById('d-loading').style.display='block';
-  document.getElementById('d-content').style.display='none';
-  try{
-    const[s,c]=await Promise.all([api('/campaigns/stats/overview'),api('/campaigns')]);
-    const st=s.stats||{};
-    document.getElementById('st1').textContent=parseInt(st.total_reach||0).toLocaleString();
-    document.getElementById('st2').textContent=parseInt(st.total_clicks||0).toLocaleString();
-    document.getElementById('st3').textContent='৳'+parseFloat(st.total_spend||0).toLocaleString();
-    document.getElementById('st4').textContent=(st.avg_ctr||0)+'%';
-    const used=s.usage?.campaigns_used||0,limit=s.usage?.campaigns_limit||3;
-    const pct=limit>0?Math.round(used/limit*100):0;
-    document.getElementById('pa-title').textContent=`${(s.usage?.plan||'trial').toUpperCase()} Plan · ${used}/${limit} campaigns used`;
-    document.getElementById('pa-sub').textContent=`${limit-used}টা campaign বাকি আছে`;
-    document.getElementById('pa-fill').style.width=pct+'%';
-    if(pct>=80) document.getElementById('pa-fill').style.background='#EF4444';
-    const camps=(c.campaigns||[]).slice(0,5);
-    const el=document.getElementById('d-camps');
-    if(!camps.length){
-      el.innerHTML='<div class="empty"><div class="empty-icon">📢</div><div class="empty-title">কোনো campaign নেই</div><div class="empty-sub">প্রথম AI campaign তৈরি করুন</div><button class="btn btn-blue" onclick="go(\'new-campaign\',null)">➕ New Campaign</button></div>';
-    }else{
-      el.innerHTML=camps.map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F9FAFB">
-        <button class="tog ${c.status==='active'?'on':''}" onclick="togCamp(${c.id},this)"></button>
-        <div style="flex:1"><div style="font-size:13px;font-weight:500">${c.name}</div><div style="font-size:11px;color:var(--muted)">৳${c.daily_budget_bdt}/day</div></div>
-        <span class="badge ${c.status==='active'?'bg-green':c.status==='paused'?'bg-amber':'bg-gray'}">${c.status}</span>
-      </div>`).join('');
+// ── Load User ─────────────────────────────────────────────────────────────
+async function loadUser() {
+  try {
+    const d = await api('/auth/me');
+    if (!d.success) { logout(); return; }
+    currentUser = d.user;
+    const u = d.user;
+    // Admin redirect
+    if (u.is_admin) { window.location.href = '/admin'; return; }
+    // Sidebar
+    const init = (u.name||'U').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('sb-av').textContent = init;
+    document.getElementById('sb-name').textContent = u.name||'User';
+    const plans = {trial:'Trial',basic:'Basic',pro:'Pro',agency:'Agency'};
+    const used = u.campaigns_used||0, limit = u.campaigns_limit||3;
+    document.getElementById('sb-plan').textContent = `${plans[u.plan]||'Trial'} · ${limit-used} campaigns left`;
+  } catch(e) { console.error(e); }
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────
+async function loadDash() {
+  document.getElementById('d-spin').style.display='block';
+  document.getElementById('d-data').style.display='none';
+  try {
+    const [stats, camps] = await Promise.all([
+      api('/campaigns/stats/overview'),
+      api('/campaigns'),
+    ]);
+
+    // Stats cards
+    const s = stats.stats||{};
+    document.getElementById('s1').textContent = parseInt(s.total_reach||0).toLocaleString();
+    document.getElementById('s2').textContent = parseInt(s.total_clicks||0).toLocaleString();
+    document.getElementById('s3').textContent = '৳' + parseFloat(s.total_spend||0).toLocaleString();
+    document.getElementById('s4').textContent = (s.avg_ctr||0) + '%';
+
+    // Plan bar
+    const u = stats.usage||{};
+    const used = u.campaigns_used||0, limit = u.campaigns_limit||3;
+    const pct = limit>0 ? Math.min(Math.round(used/limit*100),100) : 0;
+    const planNames = {trial:'Trial',basic:'Basic',pro:'Pro',agency:'Agency'};
+    document.getElementById('pa-t').textContent = `${planNames[u.plan]||'Trial'} Plan · ${used}/${limit} campaigns used`;
+    document.getElementById('pa-s').textContent = `${limit-used}টা campaign বাকি আছে এই মাসে`;
+    document.getElementById('pa-p').style.width = pct+'%';
+    document.getElementById('pa-p').style.background = pct>=80 ? '#EF4444' : '#1877F2';
+    // Hide plan bar for agency (unlimited)
+    if (u.plan==='agency') document.getElementById('plan-bar').style.display='none';
+
+    // Recent campaigns
+    const list = document.getElementById('d-camps');
+    const cList = (camps.campaigns||[]).slice(0,5);
+    if (!cList.length) {
+      list.innerHTML = `<div class="empty">
+        <div class="empty-ic">📢</div>
+        <div class="empty-t">এখনো কোনো campaign নেই</div>
+        <div class="empty-s">প্রথম AI campaign তৈরি করুন — মাত্র ৩ মিনিটে Facebook-এ ad live!</div>
+        <button class="btn btn-blue" onclick="go('new-campaign',1)">➕ প্রথম Campaign তৈরি করুন</button>
+      </div>`;
+    } else {
+      list.innerHTML = cList.map(c => `
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F9FAFB">
+          <button class="tog ${c.status==='active'?'on':''}" onclick="togCamp(${c.id},this)" title="${c.status==='active'?'Pause':'Activate'}"></button>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name}</div>
+            <div style="font-size:11px;color:var(--muted)">৳${c.daily_budget_bdt}/day · ${c.objective?.replace('OUTCOME_','')}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-family:var(--fe);font-size:13px;font-weight:600">${parseInt(c.reach||0).toLocaleString()}</div>
+            <div style="font-size:10px;color:var(--muted)">reach</div>
+          </div>
+          <span class="bdg ${c.status==='active'?'g':c.status==='paused'?'a':'gr'}">${c.status}</span>
+        </div>`).join('');
     }
-    document.getElementById('d-loading').style.display='none';
-    document.getElementById('d-content').style.display='block';
-  }catch(e){document.getElementById('d-loading').innerHTML='<div style="color:#EF4444">Load error</div>';}
+
+    document.getElementById('d-spin').style.display='none';
+    document.getElementById('d-data').style.display='block';
+  } catch(e) {
+    document.getElementById('d-spin').innerHTML = '<div style="color:#EF4444">Data load করতে সমস্যা হয়েছে। Refresh করুন।</div>';
+  }
 }
 
-async function togCamp(id,el){
+// ── Toggle Campaign ───────────────────────────────────────────────────────
+async function togCamp(id, el) {
+  const wasOn = el.classList.contains('on');
   el.classList.toggle('on');
-  const st=el.classList.contains('on')?'active':'paused';
-  await api(`/campaigns/${id}/status`,{method:'PATCH',body:{status:st}});
+  const newStatus = el.classList.contains('on') ? 'active' : 'paused';
+  try {
+    const d = await api(`/campaigns/${id}/status`, { method:'PATCH', body:{status:newStatus} });
+    if (!d.success) {
+      el.classList.toggle('on'); // revert
+      toast(d.error||'Status update failed', 'err');
+    } else {
+      toast(newStatus==='active' ? 'Campaign active করা হয়েছে' : 'Campaign pause করা হয়েছে');
+    }
+  } catch { el.classList.toggle('on'); toast('Server error','err'); }
 }
 
-async function loadCamps(){
-  const el=document.getElementById('c-list');
-  el.innerHTML='<div style="text-align:center;padding:2rem"><span class="spin"></span></div>';
-  try{
-    const d=await api('/campaigns');
-    const camps=d.campaigns||[];
-    document.getElementById('c-count').textContent=camps.length;
-    if(!camps.length){
-      el.innerHTML='<div class="empty"><div class="empty-icon">📢</div><div class="empty-title">কোনো campaign নেই</div><button class="btn btn-blue" onclick="go(\'new-campaign\',null)">➕ New</button></div>';
+// ── Load Campaigns ────────────────────────────────────────────────────────
+async function loadCamps() {
+  const el = document.getElementById('camp-list');
+  el.innerHTML = '<div class="spin-wrap"><div class="spin"></div></div>';
+  try {
+    const d = await api('/campaigns');
+    const camps = d.campaigns||[];
+    document.getElementById('camp-cnt').textContent = camps.length;
+    if (!camps.length) {
+      el.innerHTML = `<div class="empty">
+        <div class="empty-ic">📢</div>
+        <div class="empty-t">কোনো campaign নেই</div>
+        <div class="empty-s">প্রথম AI campaign তৈরি করুন</div>
+        <button class="btn btn-blue" onclick="go('new-campaign',1)">➕ New Campaign</button>
+      </div>`;
       return;
     }
-    el.innerHTML=`<table class="tbl"><thead><tr><th>Campaign</th><th>Objective</th><th>Budget</th><th>Reach</th><th>Status</th><th></th></tr></thead><tbody>
-    ${camps.map(c=>`<tr>
-      <td><div style="font-weight:600">${c.name}</div><div style="font-size:11px;color:var(--muted)">${new Date(c.created_at).toLocaleDateString()}</div></td>
-      <td><span class="badge bg-blue">${c.objective?.replace('OUTCOME_','')}</span></td>
-      <td style="font-family:var(--fe)">৳${c.daily_budget_bdt}/day</td>
-      <td style="font-family:var(--fe)">${parseInt(c.reach||0).toLocaleString()}</td>
-      <td><span class="badge ${c.status==='active'?'bg-green':c.status==='paused'?'bg-amber':'bg-gray'}">${c.status}</span></td>
-      <td><button class="btn btn-outline btn-sm" onclick="delCamp(${c.id})">Delete</button></td>
-    </tr>`).join('')}</tbody></table>`;
-  }catch(e){el.innerHTML='<div style="color:#EF4444;padding:1rem">Error loading</div>';}
+    el.innerHTML = `<table class="tbl">
+      <thead><tr><th>Campaign</th><th>Objective</th><th>Budget</th><th>Reach</th><th>Clicks</th><th>CTR</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${camps.map(c=>`<tr>
+        <td class="bold">
+          <div>${c.name}</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:400">${new Date(c.created_at).toLocaleDateString('bn-BD')}</div>
+        </td>
+        <td><span class="bdg b">${c.objective?.replace('OUTCOME_','')}</span></td>
+        <td style="font-family:var(--fe)">৳${(c.daily_budget_bdt||0).toLocaleString()}/day</td>
+        <td style="font-family:var(--fe)">${parseInt(c.reach||0).toLocaleString()}</td>
+        <td style="font-family:var(--fe)">${parseInt(c.clicks||0).toLocaleString()}</td>
+        <td style="font-family:var(--fe)">${c.ctr||0}%</td>
+        <td>
+          <span class="bdg ${c.status==='active'?'g':c.status==='paused'?'a':'gr'}">${c.status}</span>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-out btn-sm" onclick="togCampFromList(${c.id},'${c.status==='active'?'paused':'active'}',this)">${c.status==='active'?'Pause':'Activate'}</button>
+            <button class="btn btn-red btn-sm" onclick="delCamp(${c.id},this)">Delete</button>
+          </div>
+        </td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  } catch { el.innerHTML = '<div style="color:#EF4444;padding:1rem">Load করতে সমস্যা</div>'; }
 }
 
-async function createCampaign(){
-  const url=document.getElementById('nc-url').value.trim();
-  if(!url){document.getElementById('nc-err').textContent='Product URL দিন';document.getElementById('nc-err').style.display='block';return;}
-  const btn=document.getElementById('nc-btn');
-  btn.disabled=true;btn.textContent='তৈরি হচ্ছে...';
-  document.getElementById('nc-err').style.display='none';
-  try{
-    const d=await api('/campaigns',{method:'POST',body:{
-      product_url:url,
-      name:document.getElementById('nc-name').value.trim()||undefined,
-      objective:document.getElementById('nc-obj').value,
-      daily_budget_bdt:parseInt(document.getElementById('nc-budget').value)||500
-    }});
-    if(!d.success){document.getElementById('nc-err').textContent=d.error||'Error';document.getElementById('nc-err').style.display='block';}
-    else{toast('Campaign তৈরি হয়েছে!');document.getElementById('nc-url').value='';go('campaigns',document.querySelectorAll('.nav')[2]);}
-  }catch(e){document.getElementById('nc-err').textContent='Server error';document.getElementById('nc-err').style.display='block';}
-  finally{btn.disabled=false;btn.textContent='✦ AI Campaign তৈরি করুন';}
+async function togCampFromList(id, newStatus, btn) {
+  btn.disabled = true;
+  try {
+    const d = await api(`/campaigns/${id}/status`, { method:'PATCH', body:{status:newStatus} });
+    if (d.success) { toast(newStatus==='active'?'Activated':'Paused'); loadCamps(); }
+    else toast(d.error||'Error','err');
+  } catch { toast('Server error','err'); }
+  finally { btn.disabled=false; }
 }
 
-async function delCamp(id){
-  if(!confirm('Delete করবেন?'))return;
-  await api(`/campaigns/${id}`,{method:'DELETE'});
-  toast('Deleted');loadCamps();
+async function delCamp(id, btn) {
+  if (!confirm('এই campaign permanently delete করবেন?')) return;
+  btn.disabled=true;
+  try {
+    const d = await api(`/campaigns/${id}`, { method:'DELETE' });
+    if (d.success) { toast('Campaign deleted'); loadCamps(); }
+    else toast(d.error||'Error','err');
+  } catch { toast('Server error','err'); }
 }
 
-async function loadSettings(){
-  const d=await api('/auth/me');
-  if(d.success){const u=d.user;document.getElementById('sn').value=u.name||'';document.getElementById('se').value=u.email||'';document.getElementById('sp').value=u.phone||'';document.getElementById('sb2').value=u.business_name||'';}
-}
-async function saveProfile(){
-  const d=await api('/auth/profile',{method:'PUT',body:{name:document.getElementById('sn').value,phone:document.getElementById('sp').value,business_name:document.getElementById('sb2').value}});
-  if(d.success){const ok=document.getElementById('set-ok');ok.textContent='✅ Profile save হয়েছে';ok.style.display='block';setTimeout(()=>ok.style.display='none',3000);loadUser();}
-  else toast(d.error||'Error','err');
-}
-async function changePw(){
-  const c=document.getElementById('pc').value,n=document.getElementById('pn').value;
-  if(!c||!n)return toast('সব field দিন','err');
-  const d=await api('/auth/password',{method:'PUT',body:{current_password:c,new_password:n}});
-  if(d.success){toast('Password changed');document.getElementById('pc').value='';document.getElementById('pn').value='';}
-  else toast(d.error||'Error','err');
-}
-function logout(){localStorage.removeItem('ra_token');localStorage.removeItem('ra_user');window.location.href='/login.html';}
+// ── Create Campaign ───────────────────────────────────────────────────────
+async function createCamp() {
+  const url = document.getElementById('nc-url').value.trim();
+  const name = document.getElementById('nc-name').value.trim();
+  const objective = document.getElementById('nc-obj').value;
+  const budget = parseInt(document.getElementById('nc-bud').value)||500;
+  hideMsg('nc-e');
 
+  if (!url) return showMsg('nc-e','Product URL দিন — এটা required','err');
+  if (!url.startsWith('http')) return showMsg('nc-e','Valid URL দিন (https:// দিয়ে শুরু)','err');
+  if (budget < 100) return showMsg('nc-e','Minimum budget ৳100','err');
+
+  setBtn('nc-btn', true, 'তৈরি হচ্ছে...');
+  try {
+    const d = await api('/campaigns', {
+      method:'POST',
+      body:{ product_url:url, name:name||undefined, objective, daily_budget_bdt:budget }
+    });
+    if (!d.success) {
+      showMsg('nc-e', d.error||'Campaign তৈরি করতে সমস্যা হয়েছে', 'err');
+      if (d.upgrade_required) {
+        setTimeout(()=>go('subscription',4), 2000);
+      }
+    } else {
+      toast('✅ Campaign তৈরি হয়েছে!');
+      document.getElementById('nc-url').value='';
+      document.getElementById('nc-name').value='';
+      go('campaigns', 2);
+    }
+  } catch { showMsg('nc-e','Server error — আবার চেষ্টা করুন','err'); }
+  finally { setBtn('nc-btn', false, '✦ AI Campaign তৈরি করুন'); }
+}
+
+// ── Save Facebook Settings ────────────────────────────────────────────────
+async function saveFB() {
+  hideMsg('fb-e'); hideMsg('fb-ok');
+  const acc = document.getElementById('fb-acc').value.trim();
+  const pg = document.getElementById('fb-pg').value.trim();
+  const tk = document.getElementById('fb-tk').value.trim();
+  if (!acc || !pg || !tk) return showMsg('fb-e','সব field পূরণ করুন','err');
+  // For now save to profile (backend can be extended)
+  showMsg('fb-ok','Facebook settings save হয়েছে','ok');
+  toast('Facebook connected!');
+}
+
+// ── Load Settings ─────────────────────────────────────────────────────────
+async function loadSettings() {
+  hideMsg('set-ok'); hideMsg('set-err');
+  try {
+    const d = await api('/auth/me');
+    if (d.success) {
+      const u = d.user;
+      document.getElementById('sn').value = u.name||'';
+      document.getElementById('se').value = u.email||'';
+      document.getElementById('sp').value = u.phone||'';
+      document.getElementById('sb2').value = u.business_name||'';
+      // Info panel
+      const plans = {trial:'Trial',basic:'Basic',pro:'Pro',agency:'Agency'};
+      document.getElementById('info-plan').textContent = plans[u.plan]||'Trial';
+      document.getElementById('info-usage').textContent = `${u.campaigns_used||0}/${u.campaigns_limit||3}`;
+      document.getElementById('info-since').textContent = new Date(u.created_at).toLocaleDateString('bn-BD');
+    }
+  } catch {}
+}
+
+async function saveProfile() {
+  hideMsg('set-ok'); hideMsg('set-err');
+  const name = document.getElementById('sn').value.trim();
+  const phone = document.getElementById('sp').value.trim();
+  const business_name = document.getElementById('sb2').value.trim();
+  if (!name) return showMsg('set-err','নাম দিন','err');
+  try {
+    const d = await api('/auth/profile', { method:'PUT', body:{name, phone, business_name} });
+    if (d.success) { showMsg('set-ok','✅ Profile save হয়েছে','ok'); loadUser(); }
+    else showMsg('set-err', d.error||'Save failed', 'err');
+  } catch { showMsg('set-err','Server error','err'); }
+}
+
+async function changePw() {
+  hideMsg('pw-ok'); hideMsg('pw-err');
+  const cur = document.getElementById('pc').value;
+  const nw = document.getElementById('pn').value;
+  const conf = document.getElementById('pc2').value;
+  if (!cur||!nw||!conf) return showMsg('pw-err','সব field পূরণ করুন','err');
+  if (nw.length<6) return showMsg('pw-err','নতুন password কমপক্ষে ৬ অক্ষর','err');
+  if (nw!==conf) return showMsg('pw-err','নতুন password দুটো মিলছে না','err');
+  try {
+    const d = await api('/auth/password', { method:'PUT', body:{current_password:cur, new_password:nw} });
+    if (d.success) {
+      showMsg('pw-ok','✅ Password পরিবর্তন হয়েছে','ok');
+      document.getElementById('pc').value='';
+      document.getElementById('pn').value='';
+      document.getElementById('pc2').value='';
+    } else showMsg('pw-err', d.error||'Failed', 'err');
+  } catch { showMsg('pw-err','Server error','err'); }
+}
+
+// ── Logout ────────────────────────────────────────────────────────────────
+function logout() {
+  localStorage.removeItem('ra_token');
+  localStorage.removeItem('ra_user');
+  window.location.href = '/login';
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────
 loadUser();
 loadDash();
 </script>

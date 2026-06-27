@@ -7,28 +7,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#080D1A;--card:#0F1523;--border:rgba(255,255,255,.07);--blue:#2563EB;--red:#EF4444;--white:#EEF2FF;--muted:#64748B;--muted2:#94A3B8;--fe:'Plus Jakarta Sans',sans-serif}
+:root{--navy:#080D1A;--card:#0F1523;--border:rgba(255,255,255,.08);--blue:#2563EB;--white:#EEF2FF;--muted:#64748B;--muted2:#94A3B8;--red:#EF4444;--fe:'Plus Jakarta Sans',sans-serif}
 body{font-family:var(--fe);background:var(--navy);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .wrap{width:100%;max-width:380px}
-.logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:2rem}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:2rem;text-decoration:none}
 .mark{width:40px;height:40px;border-radius:11px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff}
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem}
-.shield{text-align:center;font-size:36px;margin-bottom:1rem}
+.shield{text-align:center;font-size:40px;margin-bottom:1rem}
 .title{font-size:18px;font-weight:700;text-align:center;margin-bottom:4px}
 .sub{font-size:13px;color:var(--muted2);text-align:center;margin-bottom:1.5rem}
 .warn{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 14px;font-size:12.5px;color:#FCA5A5;margin-bottom:1.25rem;text-align:center}
 .fg{margin-bottom:14px}
 .fg label{display:block;font-size:12px;font-weight:600;color:var(--muted2);margin-bottom:6px}
-.fg input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;padding:11px 14px;font-family:var(--fe);font-size:14px;color:var(--white);outline:none;transition:border-color .2s}
+.fg input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;padding:11px 14px;font-size:14px;color:var(--white);outline:none;transition:border-color .2s;font-family:var(--fe)}
 .fg input:focus{border-color:var(--blue)}
 .fg input::placeholder{color:var(--muted)}
-.btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-family:var(--fe);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px}
+.btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px;font-family:var(--fe)}
 .btn:hover{background:#1D4ED8;transform:translateY(-1px)}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .msg{border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none;text-align:center}
 .err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#FCA5A5}
 .back{text-align:center;margin-top:1rem;font-size:13px;color:var(--muted)}
-.back a{color:var(--muted2);text-decoration:none}
+.back a{color:var(--muted2);text-decoration:none;transition:color .2s}
 .back a:hover{color:var(--white)}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;margin-right:6px;vertical-align:middle}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -36,7 +36,10 @@ body{font-family:var(--fe);background:var(--navy);color:var(--white);min-height:
 </head>
 <body>
 <div class="wrap">
-  <div class="logo"><div class="mark">RA</div><span style="font-size:20px;font-weight:800">RunAds</span></div>
+  <a href="/" class="logo">
+    <div class="mark">RA</div>
+    <span style="font-size:20px;font-weight:800">RunAds</span>
+  </a>
   <div class="card">
     <div class="shield">🔐</div>
     <div class="title">Admin Panel</div>
@@ -44,35 +47,43 @@ body{font-family:var(--fe);background:var(--navy);color:var(--white);min-height:
     <div class="warn">⚠️ This area is restricted to administrators only</div>
     <div class="msg err" id="err"></div>
     <div class="fg"><label>Admin Email</label><input type="email" id="email" placeholder="admin@runads.live" autocomplete="email"></div>
-    <div class="fg"><label>Password</label><input type="password" id="pass" placeholder="Admin password" onkeydown="if(event.key==='Enter')login()"></div>
-    <button class="btn" id="btn" onclick="login()">Admin Login →</button>
-    <div class="back"><a href="/login.html">← Customer Login</a></div>
+    <div class="fg"><label>Password</label><input type="password" id="pass" placeholder="Admin password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn" id="btn" onclick="doLogin()">Admin Login →</button>
+    <div class="back"><a href="/login">← Customer Login</a></div>
   </div>
 </div>
 <script>
-function showErr(msg){const e=document.getElementById('err');e.textContent=msg;e.className='msg err';e.style.display='block';setTimeout(()=>e.style.display='none',5000);}
-async function login(){
-  const email=document.getElementById('email').value.trim();
-  const pass=document.getElementById('pass').value;
-  if(!email||!pass) return showErr('Email and password required');
-  const btn=document.getElementById('btn');
-  btn.disabled=true;btn.innerHTML='<span class="spin"></span>Verifying...';
-  try{
-    const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
-    const d=await r.json();
-    if(!d.success){showErr(d.error||'Login failed');}
-    else if(!d.user.is_admin){showErr('Access denied — Admin only');}
-    else{
-      localStorage.setItem('ra_token',d.token);
-      localStorage.setItem('ra_user',JSON.stringify(d.user));
-      window.location.href='/admin.html';
-    }
-  }catch{showErr('Server error, try again');}
-  finally{btn.disabled=false;btn.innerHTML='Admin Login →';}
+const API = '/api';
+function showErr(msg) {
+  const e = document.getElementById('err');
+  e.textContent = msg; e.className='msg err'; e.style.display='block';
+  setTimeout(()=>e.style.display='none', 5000);
 }
-const t=localStorage.getItem('ra_token');
-const u=JSON.parse(localStorage.getItem('ra_user')||'{}');
-if(t&&u.is_admin) window.location.href='/admin.html';
+async function doLogin() {
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('pass').value;
+  if (!email || !pass) return showErr('Email and password required');
+  const btn = document.getElementById('btn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Verifying...';
+  try {
+    const r = await fetch(`${API}/auth/login`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email, password:pass})
+    });
+    const d = await r.json();
+    if (!d.success) { showErr(d.error||'Login failed'); }
+    else if (!d.user.is_admin) { showErr('Access denied — Admin only'); }
+    else {
+      localStorage.setItem('ra_token', d.token);
+      localStorage.setItem('ra_user', JSON.stringify(d.user));
+      window.location.href = '/admin';
+    }
+  } catch { showErr('Server error, try again'); }
+  finally { btn.disabled=false; btn.innerHTML='Admin Login →'; }
+}
+const t = localStorage.getItem('ra_token');
+const u = JSON.parse(localStorage.getItem('ra_user')||'{}');
+if (t && u.is_admin) window.location.href = '/admin';
 </script>
 </body>
 </html>
